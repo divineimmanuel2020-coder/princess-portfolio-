@@ -82,3 +82,16 @@
 .film-coming-soon{border:1px solid rgba(255,255,255,.65);padding:12px 15px;font-size:8px;line-height:1.7;letter-spacing:.13em;white-space:nowrap}
 .intro-film-caption{font-size:10px;color:var(--muted);text-align:right;margin:12px 0 0}
 @media(max-width:650px){.intro-film{padding:0 7vw 35px}.intro-film-poster{min-height:340px}.intro-film-top,.intro-film-bottom{left:18px;right:18px}.intro-film-top{top:17px;font-size:7px;gap:12px}.intro-film-bottom{bottom:20px;display:block}.intro-film-bottom h2{font-size:38px}.film-coming-soon{display:inline-block;margin-top:17px}.intro-film-caption{text-align:left;line-height:1.7}}
+
+/* Editable interview-room answer drafts */
+.interview-intro{padding-top:0;padding-bottom:12px}
+.interview-intro>div{max-width:760px;border-left:2px solid var(--accent);padding:5px 0 5px 22px}
+.interview-intro p{color:var(--muted);font-size:12px;line-height:1.8;margin:10px 0}
+.interview-list details{padding:25px 0}
+.interview-answer{margin:18px 0 0 60px;max-width:760px}
+.interview-answer>p{color:var(--muted);font-size:13px;line-height:1.9;margin:0}
+.answer-editor{width:100%;resize:vertical;border:1px solid var(--line);background:var(--white);padding:14px;color:var(--ink);font:13px/1.8 var(--sans)}
+.answer-actions{display:flex;gap:16px;margin-top:14px}
+.answer-actions button{border:0;border-bottom:1px solid var(--line);background:transparent;padding:7px 0;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);cursor:pointer}
+.answer-actions .answer-save{color:var(--accent)}
+@media(max-width:650px){.interview-answer{margin-left:35px}.interview-list details{padding:19px 0}}
