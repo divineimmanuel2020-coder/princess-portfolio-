@@ -63,6 +63,54 @@ export const concepts = [
   {slug:"flowspace",name:"FLOWSPACE",kind:"SaaS product",number:"07",tone:"flow",headline:"Make room for momentum.",description:"A modern SaaS product concept pairing a focused marketing site with a useful dashboard.",image:"https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=1400&q=85"}
 ];
 
+
+export const expertise = {
+  capabilities: [
+    {
+      number: "01",
+      title: "Strategy & structure",
+      description: "Turn a loose idea into a clear website plan: who it is for, what visitors need to understand, which pages matter and what actions the experience should support.",
+      solves: "A business has an idea, but no clear website structure or customer journey.",
+      examples: ["Sitemaps and page priorities", "Audience-led content structure", "Clear calls to action and user journeys"]
+    },
+    {
+      number: "02",
+      title: "Visual direction & interface design",
+      description: "Create a visual language that fits the brand and audience, then carry it consistently across page layouts, typography, imagery and interface details.",
+      solves: "A website feels generic, inconsistent or disconnected from the brand it represents.",
+      examples: ["Brand-led visual direction", "Responsive page and interface layouts", "Typography, imagery and design consistency"]
+    },
+    {
+      number: "03",
+      title: "Responsive front-end development",
+      description: "Turn approved layouts into working web experiences using HTML, CSS and JavaScript, with attention to smaller screens, accessible patterns and useful interactions.",
+      solves: "A design needs to become a responsive website people can actually use.",
+      examples: ["Responsive page development", "Navigation, forms and interactive UI", "Accessible structure and interaction states"]
+    },
+    {
+      number: "04",
+      title: "Content, commerce & platform experiences",
+      description: "Shape the journeys people use to browse information, discover products, explore listings or move through a service.",
+      solves: "Visitors struggle to find information, compare options or take the next step.",
+      examples: ["Editorial and resource discovery", "Product and category browsing", "Marketplace and property discovery patterns"]
+    },
+    {
+      number: "05",
+      title: "Integration planning & practical handover",
+      description: "Identify where a project may need data, media storage, email or other external services, then plan the implementation around the actual scope and available access.",
+      solves: "A website needs to connect to business workflows without adding unnecessary complexity.",
+      examples: ["Integration requirements and service selection", "Testing key journeys and responsive behaviour", "Deployment preparation and owner handover"]
+    }
+  ],
+  tools: [
+    { group: "Core web foundations", items: ["HTML", "CSS", "JavaScript"], note: "The building blocks used to structure, style and bring web interfaces to life." },
+    { group: "Build & delivery workflow", items: ["GitHub", "Vercel"], note: "Version control, code collaboration and website deployment." },
+    { group: "AI-assisted workflow", items: ["ChatGPT", "Claude"], note: "Planning, refining requirements and supporting code generation — with implementation reviewed and tested as part of the build." },
+    { group: "Project services", items: ["Supabase", "Cloudinary", "Resend"], note: "Services I can plan around for database, media and email needs when a project requires them. Their use depends on scope and implementation." }
+  ],
+  note: "Tools are selected to fit the project. A service appearing here does not mean every portfolio project uses it, or that every integration is already live."
+};
+
 export const interviewQuestions = [
   [
     "Tell me about yourself.",
