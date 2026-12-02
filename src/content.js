@@ -50,12 +50,66 @@ export const concepts = [
 ];
 
 export const interviewQuestions = [
-  ["Tell me about yourself.","I am an independent website designer and developer. I enjoy shaping ideas into clear, useful digital experiences — from the way a brand presents itself to the details that make a website work well."],
-  ["What kind of websites do you build?","I work across business websites, online stores, editorial and content platforms, service websites, property experiences and product interfaces. The right structure depends on the business and its audience."],
-  ["How do you approach a new project?","I start by understanding the business, its audience and what the website needs to achieve. From there I plan the structure, establish a visual direction, build, test and prepare the site for handover."],
-  ["Do you design for mobile?","Yes. Mobile is part of the design from the beginning, not an afterthought. Layout, navigation, readability and interactions should feel considered on smaller screens too."],
-  ["Can a website include an admin dashboard?","Where the project needs it, an admin area can help the owner manage content, products or enquiries. The exact features depend on scope and the chosen technology."],
-  ["What happens after launch?","A handover should make it clear how to use the website and what ongoing care it needs. Maintenance and future improvements can be discussed as part of the project scope."]
+  [
+    "Tell me about yourself.",
+    "I am an independent website designer and developer. I enjoy shaping ideas into clear, useful digital experiences — from the way a brand presents itself to the details that make a website work well."
+  ],
+  [
+    "What kind of websites do you build?",
+    "I work across business websites, online stores, editorial and content platforms, service websites, property experiences and product interfaces. The right structure depends on the business, its audience and the job the website needs to do."
+  ],
+  [
+    "How do you approach a new project?",
+    "I start by understanding the business, its audience, goals and practical requirements. Then I plan the structure, establish a visual direction, build the agreed experience, test key journeys and prepare the site for handover."
+  ],
+  [
+    "How do you decide what a website should look like?",
+    "The visual direction should come from the brand, audience, content and purpose — not from a template chosen first. I look for a balance between character, clarity, usability and the expectations people bring to that kind of business."
+  ],
+  [
+    "Do you design for mobile?",
+    "Yes. Mobile is part of the design from the beginning, not an afterthought. Navigation, layout, readability, imagery and interactions should all feel considered on smaller screens."
+  ],
+  [
+    "Can a website include an admin dashboard?",
+    "Where the project needs it, an admin area can help the owner manage content, products or enquiries. The exact features, permissions and technical setup are agreed during planning."
+  ],
+  [
+    "Can you connect websites to other services?",
+    "Integrations can be considered when they support the project — for example, email services, databases, media storage or payment providers. Availability and implementation depend on the chosen service, access credentials, cost and project scope."
+  ],
+  [
+    "How do you think about website security?",
+    "Security needs to be considered throughout the build: using reputable services, protecting credentials, limiting access appropriately, validating inputs and keeping dependencies maintained. The specific safeguards depend on the site's features and infrastructure."
+  ],
+  [
+    "What if I am not sure exactly what I need?",
+    "That is a normal place to start. We can clarify the business goal, the people the website needs to serve and the essential actions visitors should be able to take. The scope can then be shaped around those priorities."
+  ],
+  [
+    "What if I have a design preference that may not work?",
+    "I want the finished website to reflect your brand, while still serving the people who use it. I would explain the usability or clarity concern, offer alternatives and work toward a decision that respects both the brief and the experience."
+  ],
+  [
+    "How do revisions work?",
+    "Revision rounds and what they cover should be agreed before work begins. That keeps feedback focused, makes expectations clear and helps the project stay within its planned scope."
+  ],
+  [
+    "How long does a website take?",
+    "Timing depends on the size of the website, its functionality, content readiness and feedback. I provide a realistic schedule after the requirements are understood rather than promising the same timeline for every project."
+  ],
+  [
+    "What happens after launch?",
+    "A handover should make it clear how to use the website and what ongoing care it needs. Maintenance, support and future improvements can be discussed and scoped separately."
+  ],
+  [
+    "What makes a website successful?",
+    "A successful website helps the right people understand the offer, find what they need and take the next useful step. It should also be reliable, accessible, responsive and manageable for the business."
+  ],
+  [
+    "How do we get started?",
+    "Send an enquiry with a little about your business, the website you have in mind, your priorities and any timing or budget guidance. We can use that to decide on a sensible next step."
+  ]
 ];
 
 export const workflow = [
