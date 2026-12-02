@@ -26,6 +26,12 @@ Update the profile email and social links in `src/content.js`, add an approved p
 ## Demo limitations
 The concept store cart, restaurant reservation form, property search and SaaS dashboard are front-end demonstrations. They do not process real payments, make real bookings, provide production authentication or save data to a backend. The contact form prepares an email draft locally; it does not send messages through a server.
 
+## Automated build check
+
+GitHub Actions runs `npm install` and `npm run build` on pushes and pull requests to `main`. The first production-build workflow completed successfully. This confirms the Vite bundle compiles; it does not replace browser-based route, accessibility or interaction testing.
+
+`vercel.json` rewrites portfolio paths to the Vite app entry so direct visits to nested routes can load the client-side router.
+
 ## Deploy
 This project uses Vite. Vercel can build it with:
 - Build command: `npm run build`
