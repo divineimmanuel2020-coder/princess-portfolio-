@@ -95,3 +95,19 @@
 .answer-actions button{border:0;border-bottom:1px solid var(--line);background:transparent;padding:7px 0;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);cursor:pointer}
 .answer-actions .answer-save{color:var(--accent)}
 @media(max-width:650px){.interview-answer{margin-left:35px}.interview-list details{padding:19px 0}}
+
+/* Real-project case study layouts */
+.case-overview{padding-top:25px}
+.case-overview-heading{max-width:720px;margin-bottom:46px}
+.case-overview-heading h2,.case-current h2{font:500 clamp(34px,4.6vw,58px)/1.1 var(--serif);letter-spacing:-.04em;margin:18px 0 0}
+.case-overview-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
+.case-overview-grid article{border-top:1px solid var(--line);padding-top:18px}
+.case-overview-grid article>span,.case-current .eyebrow{font-size:8px;letter-spacing:.15em;color:var(--muted)}
+.case-overview-grid p,.case-current>p{font-size:13px;line-height:1.9;color:#696b62;margin:15px 0 0}
+.case-focus{margin-top:34px}
+.case-focus .decision-list{margin-top:12px}
+.case-focus .decision-list article{grid-template-columns:45px 1fr;padding:18px 0}
+.case-current{display:grid;grid-template-columns:1fr 1fr;gap:9vw;align-items:start;background:#f0efe8}
+.case-current>p{margin:0;max-width:620px}
+.case-footer{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:0}
+@media(max-width:700px){.case-overview-grid{grid-template-columns:1fr;gap:24px}.case-current{grid-template-columns:1fr;gap:18px}.case-footer{align-items:flex-start;flex-direction:column}.case-overview-heading{margin-bottom:30px}}
