@@ -145,3 +145,17 @@
 .expertise-proof-links a:hover b{color:var(--olive)}
 @media(max-width:800px){.expertise-intro,.expertise-proof{grid-template-columns:1fr;gap:28px}.expertise-item{grid-template-columns:38px 1fr;gap:15px}.expertise-item aside{grid-column:2}.tool-groups{gap:0 25px}}
 @media(max-width:560px){.expertise-intro{padding-top:65px}.expertise-capabilities,.expertise-tools{padding-top:55px}.expertise-item{padding:24px 0;grid-template-columns:28px 1fr;gap:10px}.expertise-item aside{padding:15px}.expertise-examples span,.tool-tags span{font-size:8px;padding:6px 8px}.tool-groups{grid-template-columns:1fr}.tool-group{padding:22px 0}.expertise-proof{padding-top:65px}}
+
+
+/* Personal identity treatment — portrait remains an honest, replaceable slot */
+.about-identity{background:#e6e2d8;overflow:hidden;min-height:480px;display:flex;align-items:center;justify-content:center}
+.about-identity>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:none}
+.portrait-placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;background:linear-gradient(145deg,#e9e6dc 0%,#d8d8ca 52%,#c9cbbd 100%)}
+.portrait-monogram{font:italic 230px/.9 var(--serif);letter-spacing:-.12em;color:#666d59;transform:translateX(-.07em)}
+.portrait-monogram span{color:#a36f55}
+.portrait-note{position:absolute;bottom:65px;left:28px;font-size:8px;line-height:1.9;letter-spacing:.17em;color:#64675c}
+.about-identity>span{z-index:1;text-shadow:0 1px 8px rgba(0,0,0,.25)}
+.about-note{border-top:1px solid var(--line);display:grid;grid-template-columns:.65fr 1.35fr;column-gap:8vw;row-gap:22px;align-items:start}
+.about-note>p{font:500 clamp(24px,3.2vw,39px)/1.45 var(--serif);letter-spacing:-.025em;max-width:790px;margin:0}
+.about-note>.text-link{grid-column:2}
+@media(max-width:700px){.about-identity{min-height:390px}.portrait-monogram{font-size:180px}.portrait-note{bottom:55px;left:20px}.about-note{grid-template-columns:1fr;gap:20px}.about-note>.text-link{grid-column:1}}
