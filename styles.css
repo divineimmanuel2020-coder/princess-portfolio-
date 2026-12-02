@@ -308,3 +308,88 @@ body{background:var(--paper);color:var(--ink);font-size:15px}
 .concept-skin .brand-shop-link,.concept-skin .brand-newsletter button{border-radius:30px}
 .concept-beauty .brand-shop-link,.concept-beauty .brand-newsletter button{border-radius:30px;background:#4b303a;color:#fff}
 @media(max-width:700px){.concept-experience{padding:0 5vw 45px}.brand-header{min-height:65px}.brand-header nav{display:none}.brand-logo{font-size:20px}.brand-intro{grid-template-columns:1fr;gap:18px;padding:28px 0}.brand-intro h2{font-size:43px}.brand-intro-image{height:270px}.brand-trust{font-size:7px;letter-spacing:.07em;flex-wrap:wrap}.brand-shop .store-products{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.brand-shop .store-product-img{height:190px}.brand-story{grid-template-columns:1fr;gap:20px;padding:40px 0}.brand-story img{height:260px}.brand-newsletter{padding:40px 15px}.brand-newsletter>div{display:grid}.brand-newsletter input,.brand-newsletter button{width:100%}}
+
+/* Hospitality, property and SaaS concept websites */
+.olive-header{background:#f5f0e5;color:#33412f}.olive-header .brand-shop-link{background:#46583d;color:#fff;border-color:#46583d}
+.restaurant-hero{min-height:450px;display:flex;align-items:center;padding:65px 7%;background:linear-gradient(90deg,rgba(26,37,28,.82),rgba(26,37,28,.12)),url("https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1800&q=90") center/cover;color:white}
+.restaurant-hero>div{max-width:520px}
+.restaurant-hero .eyebrow{color:#f1e7d3}
+.restaurant-hero h2{font:500 clamp(52px,7vw,82px)/1.02 var(--serif);margin:20px 0;letter-spacing:-.05em}
+.restaurant-hero h2 em{color:#d7c69d}
+.restaurant-hero p{max-width:390px;color:#f2eee6}
+.restaurant-hero-link{display:inline-block;margin-top:18px;padding:13px 20px;background:#f2e9d8;color:#33412f;border-radius:30px;font-size:10px;font-weight:700}
+.restaurant-story{display:grid;grid-template-columns:1fr 1fr;gap:7vw;align-items:center;padding:65px 0}
+.restaurant-story img{width:100%;height:340px;object-fit:cover}
+.restaurant-story h2,.olive-visit h2{font:500 clamp(36px,4.5vw,56px)/1.1 var(--serif);margin:18px 0}
+.restaurant-story p,.olive-visit p{max-width:440px;color:#68705f;line-height:1.9;font-size:13px}
+.olive-menu-section{background:#f4f0e6;margin:0 -4.5vw;padding:20px 4.5vw 55px}
+.olive-menu-section .restaurant-intro h2{font:500 clamp(38px,5vw,58px) var(--serif)}
+.olive-menu-section .menu-demo{max-width:1120px;margin:auto}
+.olive-menu-section .olive-menu h3{font:500 34px var(--serif)}
+.olive-menu-section .menu-item{display:grid;grid-template-columns:35px 1fr auto 32px;gap:12px;align-items:center;border-top:1px solid #d9d8c8;padding:17px 0}
+.olive-menu-section .menu-item h4{font:500 18px var(--serif);margin:0}
+.olive-menu-section .menu-item p{font-size:10px;color:#727766;margin:3px 0}
+.olive-menu-section .menu-item>span{font-size:9px;color:#858b77}
+.olive-menu-section .menu-item>b{font-size:11px}
+.olive-menu-section .menu-item button{border:1px solid #647157;background:transparent;color:#43543b;border-radius:50%;width:28px;height:28px}
+.olive-visit{display:grid;grid-template-columns:1fr 1fr;gap:8vw;padding:65px 0}
+.olive-reserve-anchor{height:1px}
+.estate-header{background:#f3f0e9;color:#354338}
+.estate-header .brand-shop-link{background:#4c5d4d;color:white;border-color:#4c5d4d}
+.estate-hero{min-height:440px;padding:70px 5vw 35px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(90deg,rgba(30,44,36,.7),rgba(30,44,36,.08)),url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1800&q=90") center/cover;color:#fff}
+.estate-hero .eyebrow{color:#fff}
+.estate-hero h2{font:500 clamp(48px,6vw,75px)/1.02 var(--serif);margin:18px 0}
+.estate-hero h2 em{color:#d9dfce}
+.estate-hero p{max-width:420px;color:#f1f1e9}
+.estate-search{justify-content:flex-start;max-width:800px;margin-top:40px;background:#fff;padding:10px;border-radius:8px;box-shadow:0 15px 30px #17251b30}
+.estate-search input{flex:1;min-width:160px}
+.estate-search .button{border-radius:5px;background:#405544;border-color:#405544}
+.estate-listing-section{padding:55px 0}
+.estate-listing-section .section-heading{align-items:center}
+.estate-listing-section .section-heading h2{font:500 clamp(36px,4.5vw,54px) var(--serif)}
+.estate-demo-tag{font-size:8px;letter-spacing:.14em;color:#68796b}
+.estate-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.estate-list article{background:#f2f0e9}
+.estate-list article img{height:230px}
+.estate-list article>div{padding:16px}
+.estate-list article h3{font:500 23px var(--serif);color:#354338}
+.estate-list article b{display:block;color:#354338;font-size:13px;margin:10px 0}
+.estate-list article button{background:transparent;border:0;border-top:1px solid #d3d6ca;padding:13px 0 0;color:#405544;font-size:10px;font-weight:700}
+.estate-story{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center;padding:55px 0;background:#e9e9df;margin:0 -4.5vw;padding-left:4.5vw;padding-right:4.5vw}
+.estate-story img{width:100%;height:320px;object-fit:cover}
+.estate-story h2,.estate-agent h2{font:500 clamp(36px,4.5vw,55px)/1.1 var(--serif);margin:18px 0}
+.estate-story p,.estate-agent p{max-width:440px;color:#657066;line-height:1.9;font-size:13px}
+.estate-agent{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center;padding:65px 0}
+.estate-agent-card{display:flex;align-items:center;gap:14px;background:#f1f0e9;padding:22px}
+.agent-avatar{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:#d4dacb;color:#435443;font:italic 28px var(--serif)}
+.estate-agent-card b,.estate-agent-card small{display:block}.estate-agent-card b{font:500 17px var(--serif)}.estate-agent-card small{font-size:9px;color:#777;margin-top:5px}
+.flow-header{background:#f4f2ff;color:#242744}
+.flow-header .brand-logo{font:700 24px var(--sans);letter-spacing:-.07em}.flow-header .brand-logo span{color:#ef6b72}
+.flow-login{padding:10px 18px;background:#242744;color:white;border-radius:40px;font-size:10px}
+.flow-marketing-hero{display:grid;grid-template-columns:1fr .85fr;gap:6vw;align-items:center;padding:65px 4vw 75px;background:#e9e7ff}
+.flow-marketing-hero h2{font:800 clamp(48px,6vw,76px)/.98 var(--sans);letter-spacing:-.075em;margin:22px 0}
+.flow-marketing-hero h2 em,.flow-features h2 em,.flow-plans h2 em{font:500 1em var(--serif);color:#6d5bd0}
+.flow-marketing-hero p{max-width:420px;color:#5e6078;line-height:1.8}
+.flow-hero-note{display:block;margin-top:28px;font-size:8px;letter-spacing:.13em;color:#777894}
+.flow-hero-art{min-height:330px;display:grid;place-items:center;position:relative;background:#c6f0df;border-radius:25px;overflow:hidden}
+.flow-art-card{width:72%;padding:28px;background:white;border-radius:16px;box-shadow:0 25px 55px #3e426b20;transform:rotate(-5deg)}
+.flow-art-card>span{font-size:8px;letter-spacing:.15em;color:#777}.flow-art-card>b{display:block;font:700 34px/1.05 var(--sans);letter-spacing:-.05em;margin:18px 0}
+.flow-mini-bars{height:75px;display:flex;align-items:end;gap:9px}.flow-mini-bars i{flex:1;background:#8a7be3;border-radius:5px 5px 0 0;height:var(--h,60%)}.flow-mini-bars i:nth-child(2){height:45%}.flow-mini-bars i:nth-child(3){height:72%}.flow-mini-bars i:nth-child(4){height:55%}.flow-mini-bars i:nth-child(5){height:85%}.flow-mini-bars i:nth-child(6){height:65%}.flow-mini-bars i:nth-child(7){height:95%}
+.flow-orbit{position:absolute;right:4%;top:7%;width:95px;height:95px;border-radius:50%;background:#f3cf76;color:#242744;display:grid;place-content:center;text-align:center;font-size:10px;font-weight:800;transform:rotate(12deg)}
+.flow-features{padding:55px 0;display:grid;grid-template-columns:.8fr 1.2fr;gap:5vw}
+.flow-features h2,.flow-plans h2{font:800 clamp(38px,4.5vw,56px)/1.02 var(--sans);letter-spacing:-.07em}
+.flow-feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.flow-feature-grid article{padding:20px;background:#f3f2fc;border-radius:12px}
+.flow-feature-grid article>b{font-size:9px;color:#7b6be0}
+.flow-feature-grid h3{font:700 18px var(--sans);letter-spacing:-.04em}
+.flow-feature-grid p{font-size:11px;color:#6d6d80;line-height:1.7}
+.flow-app-section{background:#f3f2fc;margin:0 -4.5vw;padding:55px 4.5vw}
+.flow-app-heading{text-align:center;margin-bottom:30px}.flow-app-heading h2{font:800 42px var(--sans);letter-spacing:-.06em;margin:12px}.flow-app-heading h2 em{font:500 1em var(--serif);color:#6d5bd0}.flow-app-heading p{font-size:11px;color:#777}
+.flow-dashboard{background:white;border:1px solid #e4e2f0;border-radius:16px;padding:25px;box-shadow:0 20px 50px #38365c12}
+.flow-dashboard aside{border-color:#eceaf5}.flow-dashboard aside b{font:800 20px var(--sans)}.flow-dashboard aside b span{color:#ef6b72}
+.flow-dashboard aside button{display:block;width:100%;text-align:left;border:0;background:transparent;padding:10px;margin:4px 0;color:#696980;border-radius:8px;font-size:10px}
+.flow-dashboard aside button.active{background:#eeeaff;color:#4e43a7;font-weight:700}
+.flow-main h2{font:800 35px var(--sans);letter-spacing:-.06em}.flow-main h2 em{font:500 1em var(--serif);color:#6d5bd0}
+.flow-stats article{background:#f6f5fc;border-radius:10px}.flow-stats b{font:800 28px var(--sans);color:#45417c}.flow-chart{border:1px solid #eceaf5;border-radius:10px}.flow-chart .bars i{background:#8d7fe5;border-radius:4px 4px 0 0}
+.flow-plans{text-align:center;padding:60px 20px}.flow-plans p{max-width:500px;margin:20px auto;color:#777;font-size:12px;line-height:1.8}
+@media(max-width:700px){.restaurant-hero{min-height:390px;padding:45px 6vw}.restaurant-hero h2{font-size:55px}.restaurant-story,.olive-visit,.estate-story,.estate-agent,.flow-marketing-hero,.flow-features{grid-template-columns:1fr;gap:25px}.restaurant-story img,.estate-story img{height:250px}.olive-menu-section{margin:0 -5vw;padding:15px 5vw 40px}.olive-menu-section .menu-item{grid-template-columns:25px 1fr auto 28px;gap:8px}.estate-hero{padding:45px 5vw 25px;min-height:460px}.estate-search{display:grid;grid-template-columns:1fr}.estate-search input{width:100%}.estate-list{grid-template-columns:1fr}.estate-list article img{height:220px}.estate-story{margin:0 -5vw;padding:40px 5vw}.flow-marketing-hero{padding:45px 5vw}.flow-hero-art{min-height:260px}.flow-features{padding:45px 0}.flow-feature-grid{grid-template-columns:1fr}.flow-dashboard{grid-template-columns:1fr;padding:15px}.flow-dashboard aside{display:flex;gap:8px;overflow:auto;border:0;padding:8px 0}.flow-dashboard aside b,.flow-dashboard aside .flow-side-label{display:none}.flow-dashboard aside button{white-space:nowrap;width:auto}.flow-main{padding:15px 0}.flow-app-section{margin:0 -5vw;padding:40px 5vw}}
