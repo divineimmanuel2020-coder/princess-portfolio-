@@ -18,24 +18,38 @@ export const projects = [
     year: "Live project",
     url: "https://herdigitalplaybook.com",
     image: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1400&q=85",
-    summary: "A resource-led digital home designed to make useful knowledge, practical tools and opportunities easier to discover.",
-    role: "Concept, design and website development",
-    challenge: "Bring learning resources, articles and practical tools together in a clear experience for women exploring personal and financial growth.",
-    decisions: ["Organise information around discovery and usefulness.", "Give articles and resources room to breathe.", "Keep practical tools visible rather than buried in navigation."],
-    future: "Continue improving content discovery and the pathways between learning resources."
+    summary: "An educational resource platform for women, bringing useful information, articles, practical tools and opportunities into one digital home.",
+    role: "Created and developed the platform",
+    audience: "Women looking for accessible learning, useful resources and practical ways to explore personal and financial growth.",
+    challenge: "Create a welcoming place where visitors can explore written content, discover useful resources and find practical tools without the experience feeling difficult to navigate.",
+    approach: "The platform is organised around the value of its information: clear content presentation, discoverable resources and pathways that help visitors move between learning and practical action.",
+    focus: [
+      "Present educational articles and write-ups in a readable, organised way.",
+      "Make useful resources and practical free tools easier to discover.",
+      "Keep the experience approachable for visitors arriving with different questions and levels of familiarity."
+    ],
+    current: "Her Digital Playbook is a live educational platform focused on articles, resources, practical tools and information for women.",
+    future: "Continue refining how visitors discover related content, move between resources and find the most relevant next step."
   },
   {
     slug: "campusify",
     name: "Campusify",
-    type: "Marketplace",
+    type: "Online marketplace",
     year: "Live project",
     url: "https://campusify.net",
     image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1400&q=85",
-    summary: "An affordable online marketplace primarily for university students, open to everyone.",
-    role: "Concept, design and website development",
-    challenge: "Present an accessible marketplace for affordable new, pre-owned and refurbished goods to a broad student-centred audience.",
-    decisions: ["Keep the shopping journey approachable.", "Make affordability and product discovery central.", "Treat the live platform and future roadmap as separate things."],
-    future: "A broader upgrade is planned. New capabilities will be described as future work until they are implemented and live."
+    summary: "An affordable online marketplace primarily designed for university students, while remaining open to everyone.",
+    role: "Created and developed the platform",
+    audience: "University students looking for affordable items, alongside other shoppers interested in new, pre-owned and refurbished goods.",
+    challenge: "Shape an accessible marketplace proposition around affordability and a student-centred audience, without excluding shoppers beyond the university community.",
+    approach: "The project centres the marketplace idea and the range of product conditions — new, pre-owned and refurbished — as part of a clear, approachable shopping proposition.",
+    focus: [
+      "Communicate the student-first audience while keeping the marketplace open to everyone.",
+      "Make affordability an important part of the platform's positioning.",
+      "Represent new, pre-owned and refurbished goods within the marketplace concept."
+    ],
+    current: "Campusify is a live marketplace platform. The broader upgrade is still planned and should not be mistaken for functionality already available on the current website.",
+    future: "A more extensive upgrade is planned. Its features and technical scope will be documented once they are implemented and live."
   }
 ];
 
