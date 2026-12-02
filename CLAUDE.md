@@ -41,5 +41,9 @@ All visible controls should have real behaviour. Frontend demonstrations must be
 - Keep `.env.example` free of real secrets.
 
 ## Status
-- Initial app shell and content model are being established.
-- Further route implementation, concept demos and QA remain outstanding.
+- Initial app shell, content model, all planned portfolio routes and seven concept demo routes are present.
+- Concept retail demos have differentiated product imagery, working search and featured filtering; property search combines keyword and property-type filters; concept cart/wishlist state resets between concept visits.
+- Contact enquiry now avoids opening a blank email draft when the profile email placeholder has not been replaced.
+- Added GitHub Actions production-build workflow and Vercel SPA route rewrites.
+- The first GitHub Actions production build completed successfully on 2026-12-02.
+- Browser-based visual QA, direct-route checks on the deployed site, accessibility review and final content/media replacement remain outstanding.
