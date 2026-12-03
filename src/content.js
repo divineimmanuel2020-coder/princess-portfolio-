@@ -30,39 +30,16 @@ export const projects = [
     ],
     current: "Her Digital Playbook is a live educational platform focused on articles, resources, practical tools and information for women.",
     future: "Continue refining how visitors discover related content, move between resources and find the most relevant next step."
-  },
-  {
-    slug: "campusify",
-    name: "Campusify",
-    type: "Online marketplace",
-    year: "Live project",
-    url: "https://campusify.net",
-    image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1400&q=85",
-    summary: "An affordable online marketplace primarily designed for university students, while remaining open to everyone.",
-    role: "Created and developed the platform",
-    audience: "University students looking for affordable items, alongside other shoppers interested in new, pre-owned and refurbished goods.",
-    challenge: "Shape an accessible marketplace proposition around affordability and a student-centred audience, without excluding shoppers beyond the university community.",
-    approach: "The project centres the marketplace idea and the range of product conditions — new, pre-owned and refurbished — as part of a clear, approachable shopping proposition.",
-    focus: [
-      "Communicate the student-first audience while keeping the marketplace open to everyone.",
-      "Make affordability an important part of the platform's positioning.",
-      "Represent new, pre-owned and refurbished goods within the marketplace concept."
-    ],
-    current: "Campusify is a live marketplace platform. The broader upgrade is still planned and should not be mistaken for functionality already available on the current website.",
-    future: "A more extensive upgrade is planned. Its features and technical scope will be documented once they are implemented and live."
   }
 ];
 
 export const concepts = [
-  {slug:"aura-skin",name:"AURA SKIN",kind:"Skincare commerce",number:"01",tone:"skin",headline:"Rituals, refined.",description:"A considered skincare store with a calm editorial voice and a clear path from discovery to checkout.",image:"https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=1400&q=85"},
-  {slug:"olive-table",name:"THE OLIVE TABLE",kind:"Restaurant experience",number:"02",tone:"olive",headline:"A table worth gathering around.",description:"A warm restaurant experience where seasonal food, atmosphere and thoughtful hospitality lead.",image:"https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1400&q=85"},
-  {slug:"maison-elara",name:"MAISON ÉLARA",kind:"Luxury fragrance",number:"03",tone:"fragrance",headline:"Scent, with a point of view.",description:"A restrained fragrance boutique built around atmosphere, notes and product storytelling.",image:"https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=1400&q=85"},
-  {slug:"atelier-noir",name:"ATELIER NOIR",kind:"Fashion editorial",number:"04",tone:"fashion",headline:"Form meets feeling.",description:"A fashion storefront with an editorial sensibility and a focused collection-led journey.",image:"https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1400&q=85"},
-  {slug:"velvet-beauty",name:"VELVET BEAUTY",kind:"Cosmetics commerce",number:"05",tone:"beauty",headline:"Colour that feels like you.",description:"A beauty destination for shade exploration, product discovery and expressive self-care.",image:"https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1400&q=85"},
-  {slug:"estate-and-co",name:"ESTATE & CO.",kind:"Property platform",number:"06",tone:"estate",headline:"Find your next address.",description:"A refined property-search experience that lets homes, details and useful decisions take centre stage.",image:"https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85"},
-  {slug:"flowspace",name:"FLOWSPACE",kind:"SaaS product",number:"07",tone:"flow",headline:"Make room for momentum.",description:"A modern SaaS product concept pairing a focused marketing site with a useful dashboard.",image:"https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=1400&q=85"}
+  {slug:"aura-skin",name:"AURA SKIN",kind:"Skincare commerce",number:"01",tone:"skin",headline:"Rituals, refined.",description:"A considered skincare store with a calm editorial voice and a clear path from discovery to checkout.",image:"https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=1400&q=85",url:"https://aura-skin-eight.vercel.app/"},
+  {slug:"atelier-noir",name:"ATELIER NOIR",kind:"Fashion editorial",number:"02",tone:"fashion",headline:"Form meets feeling.",description:"A fashion storefront with an editorial sensibility and a focused collection-led journey.",image:"https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1400&q=85",url:"https://atelier-noir-steel.vercel.app/"},
+  {slug:"velvet-beauty",name:"VELVET BEAUTY",kind:"Cosmetics commerce",number:"03",tone:"beauty",headline:"Colour that feels like you.",description:"A beauty destination for shade exploration, product discovery and expressive self-care.",image:"https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1400&q=85",url:"https://velvet-beauty-blush.vercel.app/#shades"},
+  {slug:"estate-and-co",name:"ESTATE & CO.",kind:"Property platform",number:"04",tone:"estate",headline:"Find your next address.",description:"A refined property-search experience that lets homes, details and useful decisions take centre stage.",image:"https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85",url:"https://estate-and-co.vercel.app/"},
+  {slug:"flowspace",name:"FLOWSPACE",kind:"SaaS product",number:"05",tone:"flow",headline:"Make room for momentum.",description:"A modern SaaS product concept pairing a focused marketing site with a useful dashboard.",image:"https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=1400&q=85",url:"https://flowspace-sand-gamma.vercel.app/#journal"}
 ];
-
 
 export const expertise = {
   capabilities: [
