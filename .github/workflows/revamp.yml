@@ -1,0 +1,47 @@
+name: Revamp site
+
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: "Branch to apply the revamp to and push to"
+        default: "main"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  revamp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.branch }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Check the script is still there
+        run: |
+          if [ ! -f scripts/revamp.sh ]; then
+            echo "::error::scripts/revamp.sh is gone, so the revamp was already applied. Nothing to do."
+            exit 1
+          fi
+
+      - name: Apply the revamp
+        run: bash scripts/revamp.sh
+
+      - name: Install and build (must pass before anything is committed)
+        run: |
+          npm install
+          npm run build
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Revamp portfolio: new single-page design, fluid layout, animations"
+          git push origin HEAD:${{ inputs.branch }}
