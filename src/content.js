@@ -17,7 +17,7 @@ export const projects = [
     type: "Educational platform",
     year: "Live project",
     url: "https://herdigitalplaybook.com",
-    image: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1400&q=85",
+    image: "/assets/her-digital-playbook-preview.webp",
     summary: "An educational resource platform for women, bringing useful information, articles, practical tools and opportunities into one digital home.",
     role: "Created and developed the platform",
     audience: "Women looking for accessible learning, useful resources and practical ways to explore personal and financial growth.",
