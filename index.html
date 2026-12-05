@@ -3,16 +3,17 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#fff7ec" />
+    <meta name="theme-color" content="#f6f3ee" />
+    <meta name="color-scheme" content="light" />
     <title>Princess Immanuel — Web Designer &amp; Developer</title>
     <meta name="description" content="Princess Immanuel designs and builds beautiful, useful websites that help businesses show up with confidence." />
     <meta property="og:title" content="Princess Immanuel — Web Designer &amp; Developer" />
     <meta property="og:description" content="Beautiful, useful websites with personality. See the work and let's talk." />
     <meta property="og:type" content="website" />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%2316110d'/%3E%3Ctext x='32' y='45' font-size='40' font-family='Georgia,serif' font-weight='700' text-anchor='middle' fill='%23ff5a36'%3EP%3C/text%3E%3C/svg%3E" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236c4bff'/%3E%3Cstop offset='1' stop-color='%23ff4f8b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='20' fill='%23100d16'/%3E%3Ctext x='32' y='46' font-size='40' font-family='Georgia,serif' font-style='italic' text-anchor='middle' fill='url(%23g)'%3EP%3C/text%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
     <link rel="preload" as="image" href="/assets/princess-hero.webp" />
     <link rel="stylesheet" href="/styles.css" />
     <script>
@@ -29,18 +30,19 @@
     <header class="bar">
       <a class="logo" href="#top" aria-label="Princess Immanuel, back to top">Princess<span>.</span></a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
-        <span class="menu-icon" aria-hidden="true"><i></i><i></i></span>
         <span class="menu-label">Menu</span>
+        <span class="menu-icon" aria-hidden="true"><i></i><i></i></span>
       </button>
     </header>
 
     <nav class="menu" id="menu" aria-label="Main">
-      <a class="big" style="--i:0" href="#work"><small>01</small>My work</a>
-      <a class="big" style="--i:1" href="#services"><small>02</small>What I do</a>
-      <a class="big" style="--i:2" href="#process"><small>03</small>How I work</a>
-      <a class="big" style="--i:3" href="#about"><small>04</small>About me</a>
+      <div class="menu-glow" aria-hidden="true"></div>
+      <a class="big" style="--i:0" href="#work"><small>01</small>Work</a>
+      <a class="big" style="--i:1" href="#services"><small>02</small>Services</a>
+      <a class="big" style="--i:2" href="#process"><small>03</small>Process</a>
+      <a class="big" style="--i:3" href="#about"><small>04</small>About</a>
       <a class="big" style="--i:4" href="#faq"><small>05</small>FAQs</a>
-      <a class="big hot" style="--i:5" href="#contact"><small>06</small>Let's talk <span aria-hidden="true">↗</span></a>
+      <a class="big hot" style="--i:5" href="#contact"><small>06</small><em>Let's talk</em> <span aria-hidden="true">↗</span></a>
       <p class="menu-foot">
         <a href="mailto:divineimmanuel2020@gmail.com">divineimmanuel2020@gmail.com</a>
         <a href="https://linkedin.com/in/princess-immanuel-185426251" target="_blank" rel="noreferrer">LinkedIn ↗</a>
@@ -50,57 +52,59 @@
     <main>
       <!-- HERO -->
       <section class="hero" id="top">
-        <div class="blob b1" aria-hidden="true"></div>
-        <div class="blob b2" aria-hidden="true"></div>
-        <div class="blob b3" aria-hidden="true"></div>
+        <div class="aurora" aria-hidden="true">
+          <i class="a1"></i><i class="a2"></i><i class="a3"></i>
+        </div>
 
         <div class="wrap hero-grid">
           <div class="hero-copy">
-            <p class="chip"><i class="pulse"></i> Available for select projects</p>
+            <p class="status"><i class="pulse"></i> Available for select projects</p>
             <h1 class="split">
-              <span class="line"><span>Websites</span></span>
-              <span class="line"><span>with <em>personality.</em></span></span>
+              <span class="line"><span>Websites with</span></span>
+              <span class="line"><span><em>personality.</em></span></span>
             </h1>
             <p class="lead reveal" style="--d:.5s">
               I design and build beautiful, useful websites that help businesses show up with confidence and make a great first impression.
             </p>
             <div class="cta-row reveal" style="--d:.65s">
               <a class="btn magnetic" href="#work">See my work <span aria-hidden="true">↓</span></a>
-              <a class="btn alt magnetic" href="#contact">Let's talk <span aria-hidden="true">↗</span></a>
+              <a class="btn ghost magnetic" href="#contact">Let's talk <span aria-hidden="true">↗</span></a>
             </div>
           </div>
 
           <div class="hero-art reveal" style="--d:.3s">
-            <figure class="portrait tilt">
+            <figure class="portrait">
               <img src="/assets/princess-hero.webp" width="1199" height="1312" fetchpriority="high"
                    alt="Princess, web designer and developer, surrounded by website designs, code and the Figma, HTML, CSS, JavaScript and WordPress logos" />
             </figure>
             <svg class="badge" viewBox="0 0 200 200" aria-hidden="true">
               <defs><path id="ring" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" /></defs>
-              <circle cx="100" cy="100" r="98" class="badge-bg" />
-              <text class="badge-text"><textPath href="#ring" textLength="480" lengthAdjust="spacing">DESIGN ✳ DEVELOP ✳ INNOVATE ✳ DESIGN ✳ DEVELOP ✳ INNOVATE ✳</textPath></text>
+              <circle cx="100" cy="100" r="99" class="badge-bg" />
+              <text class="badge-text"><textPath href="#ring" textLength="480" lengthAdjust="spacing">DESIGN ✦ DEVELOP ✦ INNOVATE ✦ DESIGN ✦ DEVELOP ✦ INNOVATE ✦</textPath></text>
             </svg>
             <span class="badge-p" aria-hidden="true">P.</span>
-            <a class="sticker s1" href="#work">Live: Her Digital Playbook ↗</a>
-            <span class="sticker s2">5 website demos ✳</span>
+            <a class="glass g1" href="#work"><i class="pulse"></i> Live: Her Digital Playbook <span aria-hidden="true">↗</span></a>
+            <span class="glass g2">5 website demos</span>
           </div>
         </div>
+
       </section>
 
       <div class="marquee" aria-hidden="true">
         <div class="marquee-track">
-          <span>Design ✳ Develop ✳ Innovate ✳ Beautiful websites ✳ Made to work ✳ Good ideas live here ✳&nbsp;</span>
-          <span>Design ✳ Develop ✳ Innovate ✳ Beautiful websites ✳ Made to work ✳ Good ideas live here ✳&nbsp;</span>
+          <span>Design <b>✦</b> <em>Develop</em> <b>✦</b> Innovate <b>✦</b> <em>Beautiful websites</em> <b>✦</b> Made to work <b>✦</b> <em>Good ideas live here</em> <b>✦</b>&nbsp;</span>
+          <span>Design <b>✦</b> <em>Develop</em> <b>✦</b> Innovate <b>✦</b> <em>Beautiful websites</em> <b>✦</b> Made to work <b>✦</b> <em>Good ideas live here</em> <b>✦</b>&nbsp;</span>
         </div>
       </div>
 
       <!-- WORK -->
       <section class="section" id="work">
         <div class="wrap">
-          <p class="eyebrow reveal">Real project</p>
+          <p class="eyebrow reveal"><b>01</b> Real project</p>
           <h2 class="split"><span class="line"><span>Made with <em>purpose.</em></span></span></h2>
 
           <article class="feature reveal">
+            <div class="feature-glow" aria-hidden="true"></div>
             <div class="feature-copy">
               <p class="tag">Educational platform · Live</p>
               <h3>Her Digital Playbook</h3>
@@ -110,103 +114,131 @@
                 <li>Useful resources and free tools that are easy to discover.</li>
                 <li>An approachable experience for visitors with different questions and levels of familiarity.</li>
               </ul>
-              <p class="role"><b>My role:</b> created and developed the platform.</p>
-              <a class="btn magnetic" href="https://herdigitalplaybook.com" target="_blank" rel="noreferrer">Visit live website <span aria-hidden="true">↗</span></a>
+              <p class="role"><b>My role</b> Created and developed the platform.</p>
+              <a class="btn light magnetic" href="https://herdigitalplaybook.com" target="_blank" rel="noreferrer">Visit live website <span aria-hidden="true">↗</span></a>
             </div>
             <div class="feature-art">
-              <div class="phone tilt">
+              <div class="phone">
                 <img src="/assets/her-digital-playbook-preview.webp" width="200" height="399" loading="lazy" alt="Her Digital Playbook on a phone, showing article cards about earning money online" />
               </div>
-              <span class="sticker s3" aria-hidden="true">Built from scratch ✳</span>
+              <span class="glass g3" aria-hidden="true">Built from scratch</span>
             </div>
           </article>
+        </div>
 
-          <div class="sub-head">
-            <div>
-              <p class="eyebrow reveal">Take a look around</p>
-              <h2 class="split"><span class="line"><span>Five website demos.</span></span><span class="line"><span><em>Five different vibes.</em></span></span></h2>
-            </div>
-            <p class="sub-copy reveal">Interactive demos I built to show how I approach different kinds of businesses. Open one and click around. They are self-initiated studies, not client work, and carts, bookings and sign-ups are front-end only.</p>
+        <div class="wrap sub-head">
+          <div>
+            <p class="eyebrow reveal"><b>02</b> Take a look around</p>
+            <h2 class="split"><span class="line"><span>Five website demos.</span></span><span class="line"><span><em>Five different vibes.</em></span></span></h2>
           </div>
+          <p class="sub-copy reveal">Interactive demos I built to show how I approach different kinds of businesses. Open one and click around. They are self-initiated studies, not client work, and carts, bookings and sign-ups are front-end only.</p>
+        </div>
 
-          <ul class="demos stagger">
-            <li class="reveal">
-              <a class="demo tilt" style="--c:var(--butter)" href="https://aura-skin-eight.vercel.app/" target="_blank" rel="noreferrer">
-                <span class="demo-img"><img loading="lazy" width="1400" height="1750" src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=900&q=80" alt="AURA SKIN website demo" /><span class="demo-num">01</span><span class="demo-go" aria-hidden="true">↗</span></span>
-                <span class="demo-body"><span class="tag">Skincare commerce</span><b>AURA SKIN</b><span>Rituals, refined. A calm editorial store with a clear path to checkout.</span></span>
-              </a>
-            </li>
-            <li class="reveal">
-              <a class="demo tilt" style="--c:var(--pink)" href="https://velvet-beauty-blush.vercel.app/#shades" target="_blank" rel="noreferrer">
-                <span class="demo-img"><img loading="lazy" width="1400" height="1750" src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=900&q=80" alt="VELVET BEAUTY website demo" /><span class="demo-num">02</span><span class="demo-go" aria-hidden="true">↗</span></span>
-                <span class="demo-body"><span class="tag">Cosmetics commerce</span><b>VELVET BEAUTY</b><span>Colour that feels like you. Shade exploration and expressive self-care.</span></span>
-              </a>
-            </li>
-            <li class="reveal">
-              <a class="demo tilt" style="--c:var(--mint)" href="https://estate-and-co.vercel.app/" target="_blank" rel="noreferrer">
-                <span class="demo-img"><img loading="lazy" width="1400" height="1750" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80" alt="ESTATE &amp; CO. website demo" /><span class="demo-num">03</span><span class="demo-go" aria-hidden="true">↗</span></span>
-                <span class="demo-body"><span class="tag">Property platform</span><b>ESTATE &amp; CO.</b><span>Find your next address. Homes and useful details take centre stage.</span></span>
-              </a>
-            </li>
-            <li class="reveal">
-              <a class="demo tilt" style="--c:var(--lilac)" href="https://atelier-noir-steel.vercel.app/" target="_blank" rel="noreferrer">
-                <span class="demo-img"><img loading="lazy" width="1400" height="1750" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=80" alt="ATELIER NOIR website demo" /><span class="demo-num">04</span><span class="demo-go" aria-hidden="true">↗</span></span>
-                <span class="demo-body"><span class="tag">Fashion editorial</span><b>ATELIER NOIR</b><span>Form meets feeling. A collection-led storefront with an editorial eye.</span></span>
-              </a>
-            </li>
-            <li class="reveal">
-              <a class="demo tilt" style="--c:var(--peach)" href="https://flowspace-sand-gamma.vercel.app/#journal" target="_blank" rel="noreferrer">
-                <span class="demo-img"><img loading="lazy" width="1400" height="1750" src="https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=900&q=80" alt="FLOWSPACE website demo" /><span class="demo-num">05</span><span class="demo-go" aria-hidden="true">↗</span></span>
-                <span class="demo-body"><span class="tag">SaaS product</span><b>FLOWSPACE</b><span>Make room for momentum. A focused marketing site with a useful dashboard.</span></span>
-              </a>
-            </li>
-            <li class="reveal">
-              <a class="demo cta tilt" href="#contact">
-                <span class="tag">Your turn</span>
-                <span class="cta-big">Your idea could be <em>next.</em></span>
-                <span class="demo-go" aria-hidden="true">↗</span>
-              </a>
-            </li>
-          </ul>
+        <ul class="rail" id="rail" aria-label="Website demos, swipe sideways to browse">
+          <li>
+            <a class="demo" style="--c1:#f3d9a4;--c2:#e8b86c" href="https://aura-skin-eight.vercel.app/" target="_blank" rel="noreferrer">
+              <img loading="lazy" width="900" height="1125" src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=900&q=80" alt="AURA SKIN website demo" />
+              <span class="demo-num">01</span>
+              <span class="demo-go" aria-hidden="true">↗</span>
+              <span class="demo-body"><span class="tag">Skincare commerce</span><b>AURA SKIN</b><span>Rituals, refined. A calm editorial store with a clear path to checkout.</span></span>
+            </a>
+          </li>
+          <li>
+            <a class="demo" style="--c1:#f6c3d8;--c2:#e98bb0" href="https://velvet-beauty-blush.vercel.app/#shades" target="_blank" rel="noreferrer">
+              <img loading="lazy" width="900" height="1125" src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=900&q=80" alt="VELVET BEAUTY website demo" />
+              <span class="demo-num">02</span>
+              <span class="demo-go" aria-hidden="true">↗</span>
+              <span class="demo-body"><span class="tag">Cosmetics commerce</span><b>VELVET BEAUTY</b><span>Colour that feels like you. Shade exploration and expressive self-care.</span></span>
+            </a>
+          </li>
+          <li>
+            <a class="demo" style="--c1:#c9e6d6;--c2:#86c3a4" href="https://estate-and-co.vercel.app/" target="_blank" rel="noreferrer">
+              <img loading="lazy" width="900" height="1125" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80" alt="ESTATE &amp; CO. website demo" />
+              <span class="demo-num">03</span>
+              <span class="demo-go" aria-hidden="true">↗</span>
+              <span class="demo-body"><span class="tag">Property platform</span><b>ESTATE &amp; CO.</b><span>Find your next address. Homes and useful details take centre stage.</span></span>
+            </a>
+          </li>
+          <li>
+            <a class="demo" style="--c1:#d9cdfa;--c2:#9d86ee" href="https://atelier-noir-steel.vercel.app/" target="_blank" rel="noreferrer">
+              <img loading="lazy" width="900" height="1125" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=80" alt="ATELIER NOIR website demo" />
+              <span class="demo-num">04</span>
+              <span class="demo-go" aria-hidden="true">↗</span>
+              <span class="demo-body"><span class="tag">Fashion editorial</span><b>ATELIER NOIR</b><span>Form meets feeling. A collection-led storefront with an editorial eye.</span></span>
+            </a>
+          </li>
+          <li>
+            <a class="demo" style="--c1:#ffd8c2;--c2:#ff9d73" href="https://flowspace-sand-gamma.vercel.app/#journal" target="_blank" rel="noreferrer">
+              <img loading="lazy" width="900" height="1125" src="https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=900&q=80" alt="FLOWSPACE website demo" />
+              <span class="demo-num">05</span>
+              <span class="demo-go" aria-hidden="true">↗</span>
+              <span class="demo-body"><span class="tag">SaaS product</span><b>FLOWSPACE</b><span>Make room for momentum. A focused marketing site with a useful dashboard.</span></span>
+            </a>
+          </li>
+          <li>
+            <a class="demo next" href="#contact">
+              <span class="tag">Your turn</span>
+              <span class="next-big">Your idea could be <em>next.</em></span>
+              <span class="demo-go" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        </ul>
+
+        <div class="wrap rail-ui" aria-hidden="true">
+          <div class="rail-track"><i></i></div>
+          <div class="rail-btns">
+            <button type="button" data-dir="-1" tabindex="-1" aria-label="Previous demo">←</button>
+            <button type="button" data-dir="1" tabindex="-1" aria-label="Next demo">→</button>
+          </div>
         </div>
       </section>
 
       <!-- SERVICES -->
       <section class="section tint" id="services">
         <div class="wrap">
-          <p class="eyebrow reveal">How I can help</p>
+          <p class="eyebrow reveal"><b>03</b> How I can help</p>
           <h2 class="split"><span class="line"><span>From first idea</span></span><span class="line"><span>to <em>finished website.</em></span></span></h2>
           <p class="sub-copy reveal">Start with the problem, then build the right answer. Whether you need a business website, an online store, a content platform or something more custom.</p>
 
           <ul class="services stagger">
-            <li class="reveal svc" style="--c:var(--butter)">
+            <li class="reveal svc">
               <span class="svc-n">01</span>
-              <h3>Strategy &amp; structure</h3>
-              <p>Turn a loose idea into a clear plan: who it is for, what visitors need to understand, and what action the site should drive.</p>
+              <div class="svc-main">
+                <h3>Strategy &amp; structure</h3>
+                <p>Turn a loose idea into a clear plan: who it is for, what visitors need to understand, and what action the site should drive.</p>
+              </div>
               <span class="chips"><span>Sitemaps</span><span>Content structure</span><span>User journeys</span></span>
             </li>
-            <li class="reveal svc" style="--c:var(--pink)">
+            <li class="reveal svc">
               <span class="svc-n">02</span>
-              <h3>Visual direction &amp; interface design</h3>
-              <p>A visual language that fits the brand and audience, carried consistently across layouts, type, imagery and details.</p>
+              <div class="svc-main">
+                <h3>Visual direction &amp; interface design</h3>
+                <p>A visual language that fits the brand and audience, carried consistently across layouts, type, imagery and details.</p>
+              </div>
               <span class="chips"><span>Brand-led design</span><span>Layouts</span><span>Typography</span></span>
             </li>
-            <li class="reveal svc" style="--c:var(--lilac)">
+            <li class="reveal svc">
               <span class="svc-n">03</span>
-              <h3>Responsive front-end development</h3>
-              <p>Approved designs become fast, working websites in HTML, CSS and JavaScript, with accessible patterns and useful interactions.</p>
+              <div class="svc-main">
+                <h3>Responsive front-end development</h3>
+                <p>Approved designs become fast, working websites in HTML, CSS and JavaScript, with accessible patterns and useful interactions.</p>
+              </div>
               <span class="chips"><span>Responsive build</span><span>Forms &amp; navigation</span><span>Accessibility</span></span>
             </li>
-            <li class="reveal svc" style="--c:var(--mint)">
+            <li class="reveal svc">
               <span class="svc-n">04</span>
-              <h3>Content, commerce &amp; platforms</h3>
-              <p>Shape the journeys people use to browse information, discover products, explore listings or move through a service.</p>
+              <div class="svc-main">
+                <h3>Content, commerce &amp; platforms</h3>
+                <p>Shape the journeys people use to browse information, discover products, explore listings or move through a service.</p>
+              </div>
               <span class="chips"><span>Resource discovery</span><span>Product browsing</span><span>Marketplaces</span></span>
             </li>
-            <li class="reveal svc" style="--c:var(--peach)">
+            <li class="reveal svc">
               <span class="svc-n">05</span>
-              <h3>Integrations &amp; handover</h3>
-              <p>Plan where a project needs data, media storage or email, test the key journeys, then launch and explain how to manage it.</p>
+              <div class="svc-main">
+                <h3>Integrations &amp; handover</h3>
+                <p>Plan where a project needs data, media storage or email, test the key journeys, then launch and explain how to manage it.</p>
+              </div>
               <span class="chips"><span>Integration planning</span><span>Testing</span><span>Owner handover</span></span>
             </li>
           </ul>
@@ -224,7 +256,7 @@
       <!-- PROCESS -->
       <section class="section" id="process">
         <div class="wrap">
-          <p class="eyebrow reveal">How I work</p>
+          <p class="eyebrow reveal"><b>04</b> How I work</p>
           <h2 class="split"><span class="line"><span>A good result starts</span></span><span class="line"><span>with <em>good questions.</em></span></span></h2>
           <ol class="steps stagger">
             <li class="reveal"><span class="step-n">01</span><h3>Discovery</h3><p>Understand the business, audience, goals and practical requirements.</p></li>
@@ -239,17 +271,13 @@
 
       <!-- ABOUT -->
       <section class="section about" id="about">
-        <div class="wrap about-grid">
-          <div>
-            <p class="eyebrow reveal">About me</p>
-            <h2 class="split"><span class="line"><span>Designing with curiosity.</span></span><span class="line"><span><em>Building with purpose.</em></span></span></h2>
-          </div>
+        <div class="wrap">
+          <p class="eyebrow reveal"><b>05</b> About me</p>
+          <h2 class="split about-h"><span class="line"><span>Designing with curiosity.</span></span><span class="line"><span><em>Building with purpose.</em></span></span></h2>
           <div class="about-copy reveal">
             <p>I'm Princess, an independent website designer and developer who enjoys turning ideas into clear, considered digital experiences. I care about the full picture: how a business presents itself, how people move through its website, and whether the next step feels simple.</p>
             <p>I built Her Digital Playbook, an educational platform for women, and I use self-initiated demos to explore how thoughtful design can work across industries, from skincare and fashion to property and software.</p>
           </div>
-        </div>
-        <div class="wrap">
           <ul class="values stagger">
             <li class="reveal"><b>Clarity</b><span>Make the important things easy to find, understand and act on.</span></li>
             <li class="reveal"><b>Character</b><span>Give every brand a visual voice that feels considered, not borrowed.</span></li>
@@ -262,7 +290,7 @@
       <section class="section tint" id="faq">
         <div class="wrap faq-wrap">
           <div>
-            <p class="eyebrow reveal">Quick answers</p>
+            <p class="eyebrow reveal"><b>06</b> Quick answers</p>
             <h2 class="split"><span class="line"><span>Got questions?</span></span><span class="line"><span><em>Here are some answers.</em></span></span></h2>
           </div>
           <div class="faq reveal">
@@ -282,8 +310,9 @@
       <section class="section" id="contact">
         <div class="wrap">
           <div class="contact">
+            <div class="contact-glow" aria-hidden="true"></div>
             <div class="contact-copy">
-              <p class="eyebrow">Get in touch</p>
+              <p class="eyebrow"><b>07</b> Get in touch</p>
               <h2 class="split"><span class="line"><span>Have a website</span></span><span class="line"><span>in mind? <em>Let's talk.</em></span></span></h2>
               <p class="lead">Tell me what you need and I'll take a look. We can work out the best next step together.</p>
               <p class="contact-links">
@@ -306,7 +335,7 @@
                 </select>
               </label>
               <label>Tell me about the project<textarea name="message" required rows="4" placeholder="The idea, the audience, what you want it to achieve…"></textarea></label>
-              <button class="btn hot magnetic" type="submit">Open email draft <span aria-hidden="true">↗</span></button>
+              <button class="btn glow magnetic" type="submit">Open email draft <span aria-hidden="true">↗</span></button>
               <p class="fine" id="form-note" aria-live="polite">This opens a draft in your email app. Nothing is sent or stored by this website.</p>
             </form>
           </div>
@@ -315,10 +344,12 @@
     </main>
 
     <footer class="footer">
-      <div class="wrap foot">
-        <a class="logo" href="#top">Princess<span>.</span></a>
-        <span>Independent by design. Thoughtful by nature.</span>
-        <span>© <span id="year">2026</span> Princess Immanuel</span>
+      <div class="wrap">
+        <div class="foot">
+          <span>Independent by design. Thoughtful by nature.</span>
+          <span>© <span id="year">2026</span> Princess Immanuel</span>
+        </div>
+        <a class="wordmark" href="#top" aria-label="Back to top">Princess<span>.</span></a>
       </div>
     </footer>
 

@@ -5,7 +5,7 @@ A single-page portfolio built with Vite and plain HTML, CSS and JavaScript.
 ## Structure
 - `index.html` — all page content (edit text here).
 - `styles.css` — design system. Fluid sizing with `clamp()` and auto-fit grids; there are no media queries.
-- `src/main.js` — animations and interactions (menu, scroll reveals, tilt, magnetic buttons, contact form).
+- `src/main.js` — animations and interactions (menu, scroll reveals, magnetic buttons, demo carousel, contact form).
 - `public/assets/` — images served at `/assets/...`.
 
 ## Run locally

@@ -57,10 +57,9 @@ if ("IntersectionObserver" in window) {
   revealables.forEach((el) => el.classList.add("in"));
 }
 
-// ---------- header state, progress bar, hero parallax ----------
+// ---------- header state, progress bar ----------
 const bar = $(".bar");
 const progress = $(".progress");
-const hero = $(".hero");
 let ticking = false;
 
 function onScroll() {
@@ -81,41 +80,53 @@ window.addEventListener(
 );
 onScroll();
 
+// ---------- hero: aurora follows the pointer ----------
+const hero = $(".hero");
 if (!reduce && hero) {
   hero.addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse") return;
     const r = hero.getBoundingClientRect();
     hero.style.setProperty("--mx", (((e.clientX - r.left) / r.width) * 2 - 1).toFixed(3));
     hero.style.setProperty("--my", (((e.clientY - r.top) / r.height) * 2 - 1).toFixed(3));
   });
 }
 
-// ---------- magnetic buttons + card tilt (mouse only) ----------
+// ---------- magnetic buttons (mouse only) ----------
 if (!reduce) {
   $$(".magnetic").forEach((el) => {
     el.addEventListener("pointermove", (e) => {
       if (e.pointerType !== "mouse") return;
       const r = el.getBoundingClientRect();
-      const x = (e.clientX - r.left - r.width / 2) * 0.25;
-      const y = (e.clientY - r.top - r.height / 2) * 0.35;
+      const x = (e.clientX - r.left - r.width / 2) * 0.22;
+      const y = (e.clientY - r.top - r.height / 2) * 0.3;
       el.style.transform = `translate(${x}px, ${y}px)`;
     });
     el.addEventListener("pointerleave", () => (el.style.transform = ""));
   });
+}
 
-  $$(".tilt").forEach((el) => {
-    el.addEventListener("pointermove", (e) => {
-      if (e.pointerType !== "mouse") return;
-      const r = el.getBoundingClientRect();
-      const px = (e.clientX - r.left) / r.width - 0.5;
-      const py = (e.clientY - r.top) / r.height - 0.5;
-      el.style.setProperty("--ry", `${(px * 8).toFixed(2)}deg`);
-      el.style.setProperty("--rx", `${(-py * 8).toFixed(2)}deg`);
-    });
-    el.addEventListener("pointerleave", () => {
-      el.style.setProperty("--rx", "0deg");
-      el.style.setProperty("--ry", "0deg");
-    });
-  });
+// ---------- demo carousel: progress line + arrow buttons ----------
+const rail = $("#rail");
+if (rail) {
+  const ui = $(".rail-ui");
+  const updateRail = () => {
+    const max = rail.scrollWidth - rail.clientWidth;
+    const visible = rail.clientWidth / rail.scrollWidth;
+    const p = max > 0 ? rail.scrollLeft / max : 0;
+    // line shows how far through the rail you are, never shorter than the visible share
+    ui.style.setProperty("--rp", (visible + (1 - visible) * p).toFixed(4));
+  };
+  rail.addEventListener("scroll", () => requestAnimationFrame(updateRail), { passive: true });
+  window.addEventListener("resize", updateRail);
+  updateRail();
+
+  $$("[data-dir]", ui).forEach((btn) =>
+    btn.addEventListener("click", () => {
+      const card = rail.firstElementChild;
+      const step = card.getBoundingClientRect().width + parseFloat(getComputedStyle(rail).columnGap || 0);
+      rail.scrollBy({ left: Number(btn.dataset.dir) * step, behavior: reduce ? "auto" : "smooth" });
+    })
+  );
 }
 
 // ---------- contact form: prepares an email draft, nothing is sent ----------
