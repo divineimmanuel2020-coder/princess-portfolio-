@@ -29,9 +29,65 @@ function setMenu(open) {
   }
 }
 menuBtn.addEventListener("click", () => setMenu(!root.classList.contains("menu-open")));
-$$("a", menu).forEach((a) => a.addEventListener("click", () => setMenu(false)));
 window.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && root.classList.contains("menu-open")) setMenu(false);
+});
+
+// ---------- in-page navigation ----------
+// Native hash jumps get lost on phones while the page is scroll-locked behind the menu,
+// so every in-page link scrolls with our own animation, aimed at the live position of its target.
+let scrollRun = 0;
+const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+function scrollToTarget(el) {
+  const run = ++scrollRun;
+  const offset = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+  const goal = () => Math.max(0, el.getBoundingClientRect().top + scrollY - offset);
+  const jump = (y) => window.scrollTo({ top: y, left: 0, behavior: "instant" });
+  const start = scrollY;
+  if (reduce || Math.abs(goal() - start) < 4) {
+    jump(goal());
+    return;
+  }
+  const dur = Math.min(1500, 500 + Math.abs(goal() - start) * 0.1);
+  const t0 = performance.now();
+  const stop = () => {
+    scrollRun++;
+    removeEventListener("wheel", stop);
+    removeEventListener("touchstart", stop);
+  };
+  addEventListener("wheel", stop, { passive: true, once: true });
+  addEventListener("touchstart", stop, { passive: true, once: true });
+  (function step(now) {
+    if (run !== scrollRun) return;
+    const t = Math.min(1, (now - t0) / dur);
+    const end = goal(); // re-measured every frame, so late layout changes can't leave us short
+    jump(start + (end - start) * ease(t));
+    if (t < 1) requestAnimationFrame(step);
+    else {
+      jump(goal());
+      setTimeout(() => run === scrollRun && jump(goal()), 350); // settle after lazy content
+      removeEventListener("wheel", stop);
+      removeEventListener("touchstart", stop);
+    }
+  })(t0);
+}
+
+document.addEventListener("click", (e) => {
+  const a = e.target.closest?.('a[href^="#"]');
+  if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  const hash = a.getAttribute("href");
+  if (hash.length < 2) return;
+  const el = document.getElementById(a.dataset.scroll || hash.slice(1));
+  if (!el) return;
+  e.preventDefault();
+  const wasOpen = root.classList.contains("menu-open");
+  if (wasOpen) setMenu(false); // releases the scroll lock first
+  // wait a beat after unlocking so the browser has a normal scrollable page to move
+  setTimeout(() => {
+    scrollToTarget(el);
+    history.pushState(null, "", hash);
+  }, wasOpen ? 120 : 0);
 });
 
 // ---------- scroll reveals ----------
@@ -128,6 +184,50 @@ if (rail) {
     })
   );
 }
+
+// ---------- tools: tooltips (hover, focus, tap) + text fallback if a logo file is missing ----------
+if (window.matchMedia("(hover: hover)").matches) root.classList.add("can-hover");
+
+const tools = $$(".tool");
+function placeTip(btn) {
+  const tip = $(".tip", btn);
+  if (!tip) return;
+  tip.style.setProperty("--tx", "0px");
+  const r = tip.getBoundingClientRect();
+  const edge = 10;
+  let shift = 0;
+  if (r.left < edge) shift = edge - r.left;
+  else if (r.right > innerWidth - edge) shift = innerWidth - edge - r.right;
+  tip.style.setProperty("--tx", `${shift.toFixed(1)}px`);
+}
+let tapTimer;
+tools.forEach((btn) => {
+  ["pointerenter", "focus"].forEach((ev) => btn.addEventListener(ev, () => placeTip(btn)));
+  btn.addEventListener("click", () => {
+    const open = btn.classList.contains("show");
+    tools.forEach((b) => b.classList.remove("show"));
+    clearTimeout(tapTimer);
+    if (!open) {
+      placeTip(btn);
+      btn.classList.add("show");
+      tapTimer = setTimeout(() => btn.classList.remove("show"), 2200);
+    }
+  });
+  const img = $("img", btn);
+  const fallback = () => {
+    if (!img.isConnected) return;
+    const t = document.createElement("span");
+    t.className = "tool-text";
+    t.textContent = btn.getAttribute("aria-label");
+    btn.classList.add("tool--text");
+    img.replaceWith(t);
+  };
+  img.addEventListener("error", fallback, { once: true });
+  if (img.complete && img.naturalWidth === 0 && img.currentSrc) fallback();
+});
+document.addEventListener("click", (e) => {
+  if (!e.target.closest?.(".tool")) tools.forEach((b) => b.classList.remove("show"));
+});
 
 // ---------- contact form: prepares an email draft, nothing is sent ----------
 const form = $("#contact-form");
