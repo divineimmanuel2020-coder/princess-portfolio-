@@ -1,0 +1,2011 @@
+name: Rewrite sections and publish
+
+# Run from the Actions tab: "Rewrite sections and publish" -> Run workflow.
+# Includes everything from the earlier workflows, so it is safe to run on its own:
+# 1. Rewritten Services, Process, About and FAQ sections with new typography and scroll animation
+# 2. Working menu links (Let's talk goes to the form) and the Tools menu item
+# 3. Tools & Technologies section, with brand logos downloaded into public/assets/logos
+# 4. Builds the site, and only if the build passes, commits and pushes.
+
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: "Where to push. Use main to go live, or a new name like copy-preview to get a Vercel preview first."
+        default: "main"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check branch name
+        env:
+          BRANCH: ${{ inputs.branch }}
+        run: |
+          if ! printf '%s' "$BRANCH" | grep -Eq '^[A-Za-z0-9._/-]+$'; then
+            echo "::error::Branch names can only use letters, numbers, dots, dashes, underscores and slashes."
+            exit 1
+          fi
+
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Write the updated site files
+        run: |
+          mkdir -p "$(dirname "index.html")"
+          cat > "index.html" <<'__PORTFOLIO_EOF__'
+          <!doctype html>
+          <html lang="en">
+            <head>
+              <meta charset="UTF-8" />
+              <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+              <meta name="theme-color" content="#f6f3ee" />
+              <meta name="color-scheme" content="light" />
+              <title>Princess Immanuel — Web Designer &amp; Developer</title>
+              <meta name="description" content="Princess Immanuel designs and builds beautiful, useful websites that help businesses show up with confidence." />
+              <meta property="og:title" content="Princess Immanuel — Web Designer &amp; Developer" />
+              <meta property="og:description" content="Beautiful, useful websites with personality. See the work and let's talk." />
+              <meta property="og:type" content="website" />
+              <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236c4bff'/%3E%3Cstop offset='1' stop-color='%23ff4f8b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='20' fill='%23100d16'/%3E%3Ctext x='32' y='46' font-size='40' font-family='Georgia,serif' font-style='italic' text-anchor='middle' fill='url(%23g)'%3EP%3C/text%3E%3C/svg%3E" />
+              <link rel="preconnect" href="https://fonts.googleapis.com" />
+              <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+              <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+              <link rel="preload" as="image" href="/assets/princess-hero.webp" />
+              <link rel="stylesheet" href="/styles.css" />
+              <script>
+                document.documentElement.classList.add("js");
+                setTimeout(function () {
+                  if (!document.documentElement.dataset.ready) document.documentElement.classList.remove("js");
+                }, 2500);
+              </script>
+            </head>
+            <body>
+              <a class="skip" href="#work">Skip to content</a>
+              <div class="progress" aria-hidden="true"></div>
+
+              <header class="bar">
+                <a class="logo" href="#top" aria-label="Princess Immanuel, back to top">Princess<span>.</span></a>
+                <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
+                  <span class="menu-label">Menu</span>
+                  <span class="menu-icon" aria-hidden="true"><i></i><i></i></span>
+                </button>
+              </header>
+
+              <nav class="menu" id="menu" aria-label="Main">
+                <div class="menu-glow" aria-hidden="true"></div>
+                <a class="big" style="--i:0" href="#work"><small>01</small>Work</a>
+                <a class="big" style="--i:1" href="#services"><small>02</small>Services</a>
+                <a class="big" style="--i:2" href="#tools"><small>03</small>Tools</a>
+                <a class="big" style="--i:3" href="#process"><small>04</small>Process</a>
+                <a class="big" style="--i:4" href="#about"><small>05</small>About</a>
+                <a class="big" style="--i:5" href="#faq"><small>06</small>FAQs</a>
+                <a class="big hot" style="--i:6" href="#contact" data-scroll="contact-form"><small>07</small><em>Let's talk</em> <span aria-hidden="true">↗</span></a>
+                <p class="menu-foot">
+                  <a href="mailto:divineimmanuel2020@gmail.com">divineimmanuel2020@gmail.com</a>
+                  <a href="https://linkedin.com/in/princess-immanuel-185426251" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+                </p>
+              </nav>
+
+              <main>
+                <!-- HERO -->
+                <section class="hero" id="top">
+                  <div class="aurora" aria-hidden="true">
+                    <i class="a1"></i><i class="a2"></i><i class="a3"></i>
+                  </div>
+
+                  <div class="wrap hero-grid">
+                    <div class="hero-copy">
+                      <p class="status"><i class="pulse"></i> Available for select projects</p>
+                      <h1 class="split">
+                        <span class="line"><span>Websites with</span></span>
+                        <span class="line"><span><em>personality.</em></span></span>
+                      </h1>
+                      <p class="lead reveal" style="--d:.5s">
+                        I design and build beautiful, useful websites that help businesses show up with confidence and make a great first impression.
+                      </p>
+                      <div class="cta-row reveal" style="--d:.65s">
+                        <a class="btn magnetic" href="#work">See my work <span aria-hidden="true">↓</span></a>
+                        <a class="btn ghost magnetic" href="#contact" data-scroll="contact-form">Let's talk <span aria-hidden="true">↗</span></a>
+                      </div>
+                    </div>
+
+                    <div class="hero-art reveal" style="--d:.3s">
+                      <figure class="portrait">
+                        <img src="/assets/princess-hero.webp" width="1199" height="1312" fetchpriority="high"
+                             alt="Princess, web designer and developer, surrounded by website designs, code and the Figma, HTML, CSS, JavaScript and WordPress logos" />
+                      </figure>
+                      <svg class="badge" viewBox="0 0 200 200" aria-hidden="true">
+                        <defs><path id="ring" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" /></defs>
+                        <circle cx="100" cy="100" r="99" class="badge-bg" />
+                        <text class="badge-text"><textPath href="#ring" textLength="480" lengthAdjust="spacing">DESIGN ✦ DEVELOP ✦ INNOVATE ✦ DESIGN ✦ DEVELOP ✦ INNOVATE ✦</textPath></text>
+                      </svg>
+                      <span class="badge-p" aria-hidden="true">P.</span>
+                      <a class="glass g1" href="#work"><i class="pulse"></i> Live: Her Digital Playbook <span aria-hidden="true">↗</span></a>
+                      <span class="glass g2">5 website demos</span>
+                    </div>
+                  </div>
+
+                </section>
+
+                <div class="marquee" aria-hidden="true">
+                  <div class="marquee-track">
+                    <span>Design <b>✦</b> <em>Develop</em> <b>✦</b> Innovate <b>✦</b> <em>Beautiful websites</em> <b>✦</b> Made to work <b>✦</b> <em>Good ideas live here</em> <b>✦</b>&nbsp;</span>
+                    <span>Design <b>✦</b> <em>Develop</em> <b>✦</b> Innovate <b>✦</b> <em>Beautiful websites</em> <b>✦</b> Made to work <b>✦</b> <em>Good ideas live here</em> <b>✦</b>&nbsp;</span>
+                  </div>
+                </div>
+
+                <!-- WORK -->
+                <section class="section" id="work">
+                  <div class="wrap">
+                    <p class="eyebrow reveal"><b>01</b> Real project</p>
+                    <h2 class="split"><span class="line"><span>Made with <em>purpose.</em></span></span></h2>
+
+                    <article class="feature reveal">
+                      <div class="feature-glow" aria-hidden="true"></div>
+                      <div class="feature-copy">
+                        <p class="tag">Educational platform · Live</p>
+                        <h3>Her Digital Playbook</h3>
+                        <p>An educational resource platform for women, bringing useful information, articles, practical tools and opportunities into one digital home.</p>
+                        <ul class="ticks">
+                          <li>Articles and write-ups presented in a readable, organised way.</li>
+                          <li>Useful resources and free tools that are easy to discover.</li>
+                          <li>An approachable experience for visitors with different questions and levels of familiarity.</li>
+                        </ul>
+                        <p class="role"><b>My role</b> Created and developed the platform.</p>
+                        <a class="btn light magnetic" href="https://herdigitalplaybook.com" target="_blank" rel="noreferrer">Visit live website <span aria-hidden="true">↗</span></a>
+                      </div>
+                      <div class="feature-art">
+                        <div class="phone">
+                          <img src="/assets/her-digital-playbook-preview.webp" width="200" height="399" loading="lazy" alt="Her Digital Playbook on a phone, showing article cards about earning money online" />
+                        </div>
+                        <span class="glass g3" aria-hidden="true">Built from scratch</span>
+                      </div>
+                    </article>
+                  </div>
+
+                  <div class="wrap sub-head">
+                    <div>
+                      <p class="eyebrow reveal"><b>02</b> Take a look around</p>
+                      <h2 class="split"><span class="line"><span>Five website demos.</span></span><span class="line"><span><em>Five different vibes.</em></span></span></h2>
+                    </div>
+                    <p class="sub-copy reveal">Interactive demos I built to show how I approach different kinds of businesses. Open one and click around. They are self-initiated studies, not client work, and carts, bookings and sign-ups are front-end only.</p>
+                  </div>
+
+                  <ul class="rail" id="rail" aria-label="Website demos, swipe sideways to browse">
+                    <li>
+                      <a class="demo" style="--c1:#f3d9a4;--c2:#e8b86c" href="https://aura-skin-eight.vercel.app/" target="_blank" rel="noreferrer">
+                        <img loading="lazy" width="900" height="1125" src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=900&q=80" alt="AURA SKIN website demo" />
+                        <span class="demo-num">01</span>
+                        <span class="demo-go" aria-hidden="true">↗</span>
+                        <span class="demo-body"><span class="tag">Skincare commerce</span><b>AURA SKIN</b><span>Rituals, refined. A calm editorial store with a clear path to checkout.</span></span>
+                      </a>
+                    </li>
+                    <li>
+                      <a class="demo" style="--c1:#f6c3d8;--c2:#e98bb0" href="https://velvet-beauty-blush.vercel.app/#shades" target="_blank" rel="noreferrer">
+                        <img loading="lazy" width="900" height="1125" src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=900&q=80" alt="VELVET BEAUTY website demo" />
+                        <span class="demo-num">02</span>
+                        <span class="demo-go" aria-hidden="true">↗</span>
+                        <span class="demo-body"><span class="tag">Cosmetics commerce</span><b>VELVET BEAUTY</b><span>Colour that feels like you. Shade exploration and expressive self-care.</span></span>
+                      </a>
+                    </li>
+                    <li>
+                      <a class="demo" style="--c1:#c9e6d6;--c2:#86c3a4" href="https://estate-and-co.vercel.app/" target="_blank" rel="noreferrer">
+                        <img loading="lazy" width="900" height="1125" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80" alt="ESTATE &amp; CO. website demo" />
+                        <span class="demo-num">03</span>
+                        <span class="demo-go" aria-hidden="true">↗</span>
+                        <span class="demo-body"><span class="tag">Property platform</span><b>ESTATE &amp; CO.</b><span>Find your next address. Homes and useful details take centre stage.</span></span>
+                      </a>
+                    </li>
+                    <li>
+                      <a class="demo" style="--c1:#d9cdfa;--c2:#9d86ee" href="https://atelier-noir-steel.vercel.app/" target="_blank" rel="noreferrer">
+                        <img loading="lazy" width="900" height="1125" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=80" alt="ATELIER NOIR website demo" />
+                        <span class="demo-num">04</span>
+                        <span class="demo-go" aria-hidden="true">↗</span>
+                        <span class="demo-body"><span class="tag">Fashion editorial</span><b>ATELIER NOIR</b><span>Form meets feeling. A collection-led storefront with an editorial eye.</span></span>
+                      </a>
+                    </li>
+                    <li>
+                      <a class="demo" style="--c1:#ffd8c2;--c2:#ff9d73" href="https://flowspace-sand-gamma.vercel.app/#journal" target="_blank" rel="noreferrer">
+                        <img loading="lazy" width="900" height="1125" src="https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=900&q=80" alt="FLOWSPACE website demo" />
+                        <span class="demo-num">05</span>
+                        <span class="demo-go" aria-hidden="true">↗</span>
+                        <span class="demo-body"><span class="tag">SaaS product</span><b>FLOWSPACE</b><span>Make room for momentum. A focused marketing site with a useful dashboard.</span></span>
+                      </a>
+                    </li>
+                    <li>
+                      <a class="demo next" href="#contact" data-scroll="contact-form">
+                        <span class="tag">Your turn</span>
+                        <span class="next-big">Your idea could be <em>next.</em></span>
+                        <span class="demo-go" aria-hidden="true">↗</span>
+                      </a>
+                    </li>
+                  </ul>
+
+                  <div class="wrap rail-ui" aria-hidden="true">
+                    <div class="rail-track"><i></i></div>
+                    <div class="rail-btns">
+                      <button type="button" data-dir="-1" tabindex="-1" aria-label="Previous demo">←</button>
+                      <button type="button" data-dir="1" tabindex="-1" aria-label="Next demo">→</button>
+                    </div>
+                  </div>
+                </section>
+
+                <!-- SERVICES -->
+                <section class="section tint" id="services">
+                  <div class="wrap">
+                    <p class="eyebrow reveal"><b>03</b> What I do</p>
+                    <h2 class="split mega"><span class="line"><span>Everything your</span></span><span class="line"><span>website needs.</span></span><span class="line"><span><em>Nothing it doesn't.</em></span></span></h2>
+                    <p class="sub-copy reveal">Your website is the first person your customers meet. I design and build it to make a strong first impression, explain what you do in seconds, and make the next step obvious.</p>
+
+                    <ul class="services">
+                      <li class="svc reveal">
+                        <span class="svc-n">01</span>
+                        <div class="svc-main">
+                          <h3>Strategy</h3>
+                          <p class="svc-hook">Know what you're building, and why.</p>
+                          <p>Before a single pixel, we pin down who the site is for, what they need to see, and the one action you want them to take. Fewer wasted pages. A clearer message.</p>
+                        </div>
+                        <span class="chips"><span>Sitemap</span><span>Message flow</span><span>Page priorities</span></span>
+                      </li>
+                      <li class="svc reveal">
+                        <span class="svc-n">02</span>
+                        <div class="svc-main">
+                          <h3>Design</h3>
+                          <p class="svc-hook">A look that's unmistakably yours.</p>
+                          <p>Typography, colour and layout chosen for your brand and your audience, so you never look like a template. Every screen is designed to be beautiful and effortless to read.</p>
+                        </div>
+                        <span class="chips"><span>Visual direction</span><span>Page layouts</span><span>Typography</span></span>
+                      </li>
+                      <li class="svc reveal">
+                        <span class="svc-n">03</span>
+                        <div class="svc-main">
+                          <h3>Development</h3>
+                          <p class="svc-hook">Built properly, from the first line.</p>
+                          <p>Clean, responsive code in HTML, CSS and JavaScript. It feels right on a phone, behaves on every screen size, and is built with accessibility in mind.</p>
+                        </div>
+                        <span class="chips"><span>Responsive build</span><span>Interactions</span><span>Accessibility</span></span>
+                      </li>
+                      <li class="svc reveal">
+                        <span class="svc-n">04</span>
+                        <div class="svc-main">
+                          <h3>Stores &amp; platforms</h3>
+                          <p class="svc-hook">Websites that do more than sit there.</p>
+                          <p>Online stores, content hubs, listings and product pages, shaped around how people actually browse, compare and decide.</p>
+                        </div>
+                        <span class="chips"><span>Online stores</span><span>Content platforms</span><span>Integrations</span></span>
+                      </li>
+                      <li class="svc reveal">
+                        <span class="svc-n">05</span>
+                        <div class="svc-main">
+                          <h3>Launch &amp; handover</h3>
+                          <p class="svc-hook">Go live with confidence.</p>
+                          <p>I test the key journeys, take care of launch, then walk you through managing your site. You stay in control, not in the dark.</p>
+                        </div>
+                        <span class="chips"><span>Testing</span><span>Launch</span><span>Walkthrough</span></span>
+                      </li>
+                    </ul>
+                  </div>
+                </section>
+
+                <!-- TOOLS & TECHNOLOGIES -->
+                <section class="section" id="tools">
+                  <div class="wrap">
+                    <p class="eyebrow reveal"><b>04</b> Tools &amp; Technologies</p>
+                    <h2 class="split"><span class="line"><span>Tools &amp; <em>Technologies.</em></span></span></h2>
+                    <p class="sub-copy reveal">The technologies, creative tools and intelligent development platforms I use to design, build and deliver modern digital experiences.</p>
+
+                    <div class="stack">
+                      <div class="cat reveal">
+                        <h3 class="cat-title" id="cat-ai">AI &amp; Intelligent Development</h3>
+                        <ul class="logos" aria-labelledby="cat-ai">
+                          <li><button type="button" class="tool" aria-label="ChatGPT"><img src="/assets/logos/chatgpt.svg" width="32" height="32" alt="" loading="lazy" decoding="async" /><span class="tip" aria-hidden="true">ChatGPT</span></button></li>
+                          <li><button type="button" class="tool" aria-label="Claude"><img src="/assets/logos/claude.svg" width="32" height="32" alt="" loading="lazy" decoding="async" /><span class="tip" aria-hidden="true">Claude</span></button></li>
+                          <li><button type="button" class="tool" aria-label="Gemini"><img src="/assets/logos/gemini.svg" width="32" height="32" alt="" loading="lazy" decoding="async" /><span class="tip" aria-hidden="true">Gemini</span></button></li>
+                          <li><button type="button" class="tool" aria-label="OpenAI Codex"><img src="/assets/logos/codex.svg" width="32" height="32" alt="" loading="lazy" decoding="async" /><span class="tip" aria-hidden="true">OpenAI Codex</span></button></li>
+                          <li><button type="button" class="tool" aria-label="GitHub Copilot"><img src="/assets/logos/copilot.svg" width="32" height="32" alt="" loading="lazy" decoding="async" /><span class="tip" aria-hidden="true">GitHub Copilot</span></button></li>
+                          <li><button type="button" class="tool" aria-label="v0"><img src="/assets/logos/v0.svg" width="32" height="32" alt="" loading="lazy" decoding="async" /><span class="tip" aria-hidden="true">v0</span></button></li>
+                          <li><button type="button" class="tool" aria-label="Bolt.new"><img src="/assets/logos/bolt.svg" width="32" height="32" alt="" loading="lazy" decoding="async" /><span class="tip" aria-hidden="true">Bolt.new</span></button></li>
+                          <li><button type="button" class="tool" aria-label="Replit"><img src="/assets/logos/replit.svg" width="32" height="32" alt="" loading="lazy" decoding="async" /><span class="tip" aria-hidden="true">Replit</span></button></li>
+                        </ul>
+                      </div>
+                      <div class="cat reveal">
+                        <h3 class="cat-title" id="cat-fe">Frontend Development</h3>
+                        <ul class="logos" aria-labelledby="cat-fe">
+                          <li><button type="button" class="tool" aria-label="HTML5"><img src="/assets/logos/html5.svg" width="32" height="32" alt="" loading="lazy" decoding="async" /><span class="tip" aria-hidden="true">HTML5</span></button></li>
+                          <li><button type="button" class="tool" aria-label="CSS3"><img src="/assets/logos/css3.svg" width="32" height="32" alt="" loading="lazy" decoding="async" /><span class="tip" aria-hidden="true">CSS3</span></button></li>
+                          <li><button type="button" class="tool" aria-label="JavaScript"><img src="/assets/logos/javascript.svg" width="32" height="32" alt="" loading="lazy" decoding="async" /><span class="tip" aria-hidden="true">JavaScript</span></button></li>
+                          <li><button type="button" class="tool" aria-label="React"><img src="/assets/logos/react.svg" width="32" height="32" alt="" loading="lazy" decoding="async" /><span class="tip" aria-hidden="true">React</span></button></li>
+                        </ul>
+                      </div>
+                      <div class="cat reveal">
+                        <h3 class="cat-title" id="cat-ui">UI/UX &amp; Graphic Design</h3>
+                        <ul class="logos" aria-labelledby="cat-ui">
+                          <li><button type="button" class="tool" aria-label="Figma"><img src="/assets/logos/figma.svg" width="32" height="32" alt="" loading="lazy" decoding="async" /><span class="tip" aria-hidden="true">Figma</span></button></li>
+                          <li><button type="button" class="tool" aria-label="Adobe Photoshop"><img src="/assets/logos/photoshop.svg" width="32" height="32" alt="" loading="lazy" decoding="async" /><span class="tip" aria-hidden="true">Adobe Photoshop</span></button></li>
+                          <li><button type="button" class="tool" aria-label="Adobe Illustrator"><img src="/assets/logos/illustrator.svg" width="32" height="32" alt="" loading="lazy" decoding="async" /><span class="tip" aria-hidden="true">Adobe Illustrator</span></button></li>
+                        </ul>
+                      </div>
+                      <div class="cat reveal">
+                        <h3 class="cat-title" id="cat-be">Backend, Database &amp; Authentication</h3>
+                        <ul class="logos" aria-labelledby="cat-be">
+                          <li><button type="button" class="tool" aria-label="Supabase"><img src="/assets/logos/supabase.svg" width="32" height="32" alt="" loading="lazy" decoding="async" /><span class="tip" aria-hidden="true">Supabase</span></button></li>
+                          <li><button type="button" class="tool" aria-label="Firebase"><img src="/assets/logos/firebase.svg" width="32" height="32" alt="" loading="lazy" decoding="async" /><span class="tip" aria-hidden="true">Firebase</span></button></li>
+                          <li><button type="button" class="tool" aria-label="PostgreSQL"><img src="/assets/logos/postgresql.svg" width="32" height="32" alt="" loading="lazy" decoding="async" /><span class="tip" aria-hidden="true">PostgreSQL</span></button></li>
+                          <li><button type="button" class="tool" aria-label="MongoDB"><img src="/assets/logos/mongodb.svg" width="32" height="32" alt="" loading="lazy" decoding="async" /><span class="tip" aria-hidden="true">MongoDB</span></button></li>
+                        </ul>
+                      </div>
+                      <div class="cat reveal">
+                        <h3 class="cat-title" id="cat-host">Hosting &amp; Cloud Infrastructure</h3>
+                        <ul class="logos" aria-labelledby="cat-host">
+                          <li><button type="button" class="tool" aria-label="Vercel"><img src="/assets/logos/vercel.svg" width="32" height="32" alt="" loading="lazy" decoding="async" /><span class="tip" aria-hidden="true">Vercel</span></button></li>
+                          <li><button type="button" class="tool" aria-label="Netlify"><img src="/assets/logos/netlify.svg" width="32" height="32" alt="" loading="lazy" decoding="async" /><span class="tip" aria-hidden="true">Netlify</span></button></li>
+                          <li><button type="button" class="tool" aria-label="AWS"><img src="/assets/logos/aws.svg" width="32" height="32" alt="" loading="lazy" decoding="async" /><span class="tip" aria-hidden="true">AWS</span></button></li>
+                        </ul>
+                      </div>
+                      <div class="cat reveal">
+                        <h3 class="cat-title" id="cat-media">Media &amp; Creative Assets</h3>
+                        <ul class="logos" aria-labelledby="cat-media">
+                          <li><button type="button" class="tool" aria-label="Cloudinary"><img src="/assets/logos/cloudinary.svg" width="32" height="32" alt="" loading="lazy" decoding="async" /><span class="tip" aria-hidden="true">Cloudinary</span></button></li>
+                          <li><button type="button" class="tool" aria-label="Unsplash"><img src="/assets/logos/unsplash.svg" width="32" height="32" alt="" loading="lazy" decoding="async" /><span class="tip" aria-hidden="true">Unsplash</span></button></li>
+                          <li><button type="button" class="tool" aria-label="Pexels"><img src="/assets/logos/pexels.svg" width="32" height="32" alt="" loading="lazy" decoding="async" /><span class="tip" aria-hidden="true">Pexels</span></button></li>
+                          <li><button type="button" class="tool" aria-label="Midjourney"><img src="/assets/logos/midjourney.svg" width="32" height="32" alt="" loading="lazy" decoding="async" /><span class="tip" aria-hidden="true">Midjourney</span></button></li>
+                        </ul>
+                      </div>
+                      <div class="cat reveal">
+                        <h3 class="cat-title" id="cat-mail">Email &amp; Communication</h3>
+                        <ul class="logos" aria-labelledby="cat-mail">
+                          <li><button type="button" class="tool" aria-label="Resend"><img src="/assets/logos/resend.svg" width="32" height="32" alt="" loading="lazy" decoding="async" /><span class="tip" aria-hidden="true">Resend</span></button></li>
+                        </ul>
+                      </div>
+                      <div class="cat reveal">
+                        <h3 class="cat-title" id="cat-seo">SEO &amp; Analytics</h3>
+                        <ul class="logos" aria-labelledby="cat-seo">
+                          <li><button type="button" class="tool" aria-label="Google Search Console"><img src="/assets/logos/gsc.svg" width="32" height="32" alt="" loading="lazy" decoding="async" /><span class="tip" aria-hidden="true">Google Search Console</span></button></li>
+                          <li><button type="button" class="tool" aria-label="Google Analytics 4"><img src="/assets/logos/ga4.svg" width="32" height="32" alt="" loading="lazy" decoding="async" /><span class="tip" aria-hidden="true">Google Analytics 4</span></button></li>
+                        </ul>
+                      </div>
+                      <div class="cat reveal">
+                        <h3 class="cat-title" id="cat-cms">CMS &amp; Website Management</h3>
+                        <ul class="logos" aria-labelledby="cat-cms">
+                          <li><button type="button" class="tool" aria-label="WordPress"><img src="/assets/logos/wordpress.svg" width="32" height="32" alt="" loading="lazy" decoding="async" /><span class="tip" aria-hidden="true">WordPress</span></button></li>
+                        </ul>
+                      </div>
+                      <div class="cat reveal">
+                        <h3 class="cat-title" id="cat-pay">Payments &amp; Commerce</h3>
+                        <ul class="logos" aria-labelledby="cat-pay">
+                          <li><button type="button" class="tool" aria-label="Paystack"><img src="/assets/logos/paystack.svg" width="32" height="32" alt="" loading="lazy" decoding="async" /><span class="tip" aria-hidden="true">Paystack</span></button></li>
+                          <li><button type="button" class="tool" aria-label="Stripe"><img src="/assets/logos/stripe.svg" width="32" height="32" alt="" loading="lazy" decoding="async" /><span class="tip" aria-hidden="true">Stripe</span></button></li>
+                        </ul>
+                      </div>
+                    </div>
+                    <p class="fine reveal tools-note">Tools are chosen to fit each project; a tool being listed does not mean every project uses it. Tap or hover a logo to see its name. Logos belong to their respective owners.</p>
+                  </div>
+                </section>
+
+                <!-- PROCESS -->
+                <section class="section tint" id="process">
+                  <div class="wrap">
+                    <p class="eyebrow reveal"><b>05</b> How I work</p>
+                    <h2 class="split mega"><span class="line"><span>Six steps.</span></span><span class="line"><span><em>Zero guesswork.</em></span></span></h2>
+                    <p class="sub-copy reveal">A clear path from first message to launch day, so you always know what's happening and what comes next.</p>
+
+                    <ol class="steps" id="steps">
+                      <li><span class="step-n">01</span><div><h3>Discovery</h3><p>We talk, and I listen. I learn your business, your audience and what the website has to achieve.</p></div></li>
+                      <li><span class="step-n">02</span><div><h3>Plan</h3><p>I turn the conversation into a clear blueprint: pages, content priorities and features, agreed before design begins.</p></div></li>
+                      <li><span class="step-n">03</span><div><h3>Design</h3><p>You see the look and feel come to life: layouts, type, colour and the way everything moves.</p></div></li>
+                      <li><span class="step-n">04</span><div><h3>Build</h3><p>Approved designs become a real, working website, with the features we agreed on.</p></div></li>
+                      <li><span class="step-n">05</span><div><h3>Polish</h3><p>I test across screen sizes and check the details, the content and the key journeys before anyone else sees it.</p></div></li>
+                      <li><span class="step-n">06</span><div><h3>Launch</h3><p>Your site goes live, and you get a walkthrough so you can run it with confidence.</p></div></li>
+                    </ol>
+                  </div>
+                </section>
+
+                <!-- ABOUT -->
+                <section class="section about" id="about">
+                  <div class="wrap">
+                    <p class="eyebrow reveal"><b>06</b> About me</p>
+                    <p class="statement" id="statement">I'm Princess, a web designer and developer who believes your website should do the talking before you do. Every project starts with one question: what should a visitor <b class="hot">feel</b>, and what should they <b class="hot">do</b>, in the first ten seconds?</p>
+
+                    <div class="about-copy reveal">
+                      <p>I design and build every site myself, from the first idea to the final line of code. That means one person who understands your goals, your brand and every detail in between. No hand-offs, nothing lost in translation.</p>
+                      <p>I created Her Digital Playbook, an educational platform for women, and built five demo websites across skincare, beauty, property, fashion and software to show how the right design changes with every business.</p>
+                    </div>
+
+                    <ul class="values">
+                      <li class="reveal"><span class="val-n">i.</span><b>Clarity</b><span>If a visitor has to think about where to click, I haven't finished.</span></li>
+                      <li class="reveal"><span class="val-n">ii.</span><b>Character</b><span>Your brand has a voice. Your website should sound like it.</span></li>
+                      <li class="reveal"><span class="val-n">iii.</span><b>Usefulness</b><span>Beautiful matters. Beautiful that works matters more.</span></li>
+                    </ul>
+                  </div>
+                </section>
+
+                <!-- FAQ -->
+                <section class="section tint" id="faq">
+                  <div class="wrap faq-wrap">
+                    <div class="faq-side">
+                      <p class="eyebrow reveal"><b>07</b> Quick answers</p>
+                      <h2 class="split mega"><span class="line"><span>Good questions.</span></span><span class="line"><span><em>Straight answers.</em></span></span></h2>
+                      <p class="sub-copy reveal">Can't see yours here? Ask me directly. I'm happy to talk it through.</p>
+                      <a class="btn magnetic reveal" href="#contact" data-scroll="contact-form">Ask me anything <span aria-hidden="true">↗</span></a>
+                    </div>
+                    <div class="faq reveal">
+                      <details open><summary><span class="q-n">01</span><span class="q">What kind of websites do you build?</span><i aria-hidden="true"></i></summary><p>Business websites, online stores, content platforms, portfolios, property and listing sites, and product interfaces. If it lives in a browser, we can talk about it.</p></details>
+                      <details><summary><span class="q-n">02</span><span class="q">Will my website look good on a phone?</span><i aria-hidden="true"></i></summary><p>Yes. Phones come first in my design process, then everything scales up to tablets and desktops. Navigation, text, images and buttons are all designed to feel natural on a small screen.</p></details>
+                      <details><summary><span class="q-n">03</span><span class="q">I'm not sure what I need. Can we still talk?</span><i aria-hidden="true"></i></summary><p>That's the best time to talk. Tell me what you're trying to achieve and who it's for, and I'll help you work out what the website needs and what it doesn't.</p></details>
+                      <details><summary><span class="q-n">04</span><span class="q">How much will it cost?</span><i aria-hidden="true"></i></summary><p>It depends on the number of pages, the features you need and how much content is ready. Once I understand the scope, you'll get a clear quote before any work begins.</p></details>
+                      <details><summary><span class="q-n">05</span><span class="q">How long does it take?</span><i aria-hidden="true"></i></summary><p>That depends on the size of the project, the features and how quickly content and feedback come in. You'll get a realistic timeline once the scope is clear, not a one-size-fits-all promise.</p></details>
+                      <details><summary><span class="q-n">06</span><span class="q">How do revisions work?</span><i aria-hidden="true"></i></summary><p>Revision rounds are agreed up front, so feedback stays focused and the project stays on track. You'll always know what's included.</p></details>
+                      <details><summary><span class="q-n">07</span><span class="q">Can you connect my site to other tools?</span><i aria-hidden="true"></i></summary><p>Often, yes: email services, databases, media storage and payment providers, for example. What's possible depends on the service, the access and the scope, and I'll tell you honestly what makes sense.</p></details>
+                      <details><summary><span class="q-n">08</span><span class="q">What happens after launch?</span><i aria-hidden="true"></i></summary><p>You get a walkthrough so you can manage the site yourself. Ongoing support and future improvements can be agreed separately if you want them.</p></details>
+                      <details><summary><span class="q-n">09</span><span class="q">How do we get started?</span><i aria-hidden="true"></i></summary><p>Send a message through the form below with a little about your business, the website you have in mind, and any timing or budget guidance. I'll come back with a sensible next step.</p></details>
+                    </div>
+                  </div>
+                </section>
+
+                <!-- CONTACT -->
+                <section class="section" id="contact">
+                  <div class="wrap">
+                    <div class="contact">
+                      <div class="contact-glow" aria-hidden="true"></div>
+                      <div class="contact-copy">
+                        <p class="eyebrow"><b>08</b> Get in touch</p>
+                        <h2 class="split"><span class="line"><span>Have a website</span></span><span class="line"><span>in mind? <em>Let's talk.</em></span></span></h2>
+                        <p class="lead">Tell me what you need and I'll take a look. We can work out the best next step together.</p>
+                        <p class="contact-links">
+                          <a href="mailto:divineimmanuel2020@gmail.com">divineimmanuel2020@gmail.com</a>
+                          <a href="https://linkedin.com/in/princess-immanuel-185426251" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+                        </p>
+                      </div>
+                      <form class="form" id="contact-form">
+                        <label>Your name<input name="name" required autocomplete="name" placeholder="How should I address you?" /></label>
+                        <label>Email address<input name="email" type="email" required autocomplete="email" placeholder="you@example.com" /></label>
+                        <label>What do you need?
+                          <select name="type" required>
+                            <option value="">Choose a website type</option>
+                            <option>Business website</option>
+                            <option>Online store</option>
+                            <option>Portfolio / personal brand</option>
+                            <option>Blog / content platform</option>
+                            <option>Web application</option>
+                            <option>Something else</option>
+                          </select>
+                        </label>
+                        <label>Tell me about the project<textarea name="message" required rows="4" placeholder="The idea, the audience, what you want it to achieve…"></textarea></label>
+                        <button class="btn glow magnetic" type="submit">Open email draft <span aria-hidden="true">↗</span></button>
+                        <p class="fine" id="form-note" aria-live="polite">This opens a draft in your email app. Nothing is sent or stored by this website.</p>
+                      </form>
+                    </div>
+                  </div>
+                </section>
+              </main>
+
+              <footer class="footer">
+                <div class="wrap">
+                  <div class="foot">
+                    <span>Independent by design. Thoughtful by nature.</span>
+                    <span>© <span id="year">2026</span> Princess Immanuel</span>
+                  </div>
+                  <a class="wordmark" href="#top" aria-label="Back to top">Princess<span>.</span></a>
+                </div>
+              </footer>
+
+              <script type="module" src="/src/main.js"></script>
+            </body>
+          </html>
+          __PORTFOLIO_EOF__
+          echo "wrote index.html"
+
+          mkdir -p "$(dirname "styles.css")"
+          cat > "styles.css" <<'__PORTFOLIO_EOF__'
+          /* ==========================================================
+             Princess Immanuel — portfolio
+             Porcelain + ink, with a violet → pink → amber glow.
+             Fluid by design: sizes use clamp(), layouts use flex-wrap and
+             auto-fit grids. There are intentionally no media queries here.
+             (Reduced motion is handled in main.js, which adds .rm to <html>.)
+             ========================================================== */
+
+          :root {
+            --bg: #f6f3ee;
+            --paper: #fffdf9;
+            --ink: #100d16;
+            --ink-2: #1b1624;
+            --muted: #6a6475;
+            --line: rgba(16, 13, 22, 0.12);
+
+            --violet: #6c4bff;
+            --pink: #ff4f8b;
+            --amber: #ff9a4d;
+            --grad: linear-gradient(100deg, #6c4bff 0%, #ff4f8b 55%, #ff9a4d 100%);
+            --grad-lt: linear-gradient(100deg, #a99aff 0%, #ff8fb5 55%, #ffc38a 100%);
+
+            --pad: clamp(1.25rem, 5vw, 4.5rem);
+            --max: 78rem;
+            --r: clamp(1.25rem, 3vw, 2rem);
+            --ease: cubic-bezier(0.2, 0.9, 0.2, 1);
+
+            --serif: "Instrument Serif", "Iowan Old Style", Georgia, "Times New Roman", serif;
+            --sans: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+          }
+
+          *, *::before, *::after { box-sizing: border-box; }
+
+          html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 5.5rem;
+            -webkit-text-size-adjust: 100%;
+          }
+          html.menu-open { overflow: hidden; }
+
+          body {
+            margin: 0;
+            font-family: var(--sans);
+            font-size: clamp(1rem, 0.96rem + 0.2vw, 1.12rem);
+            line-height: 1.65;
+            color: var(--ink);
+            background: var(--bg);
+            overflow-x: clip;
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+          }
+
+          /* fine film grain, very quiet */
+          body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            pointer-events: none;
+            opacity: 0.05;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+          }
+
+          img, svg { display: block; max-width: 100%; }
+          img { height: auto; }
+          a { color: inherit; }
+          h1, h2, h3, p, ul, ol, figure { margin: 0; padding: 0; }
+          ul, ol { list-style: none; }
+          button, input, select, textarea { font: inherit; color: inherit; }
+          ::selection { background: var(--ink); color: var(--bg); }
+
+          :focus-visible {
+            outline: 2px solid var(--violet);
+            outline-offset: 3px;
+            border-radius: 0.5rem;
+          }
+
+          .skip {
+            position: fixed;
+            left: 1rem;
+            top: -4rem;
+            z-index: 200;
+            background: var(--ink);
+            color: var(--bg);
+            padding: 0.7rem 1.1rem;
+            border-radius: 99px;
+            transition: top 0.2s;
+          }
+          .skip:focus { top: 1rem; }
+
+          .wrap { width: min(100% - 2 * var(--pad), var(--max)); margin-inline: auto; }
+
+          /* ---------- type ---------- */
+          h1, h2, h3 { font-family: var(--serif); font-weight: 400; text-wrap: balance; }
+          h1 {
+            font-size: clamp(3.5rem, 15vw, 7.5rem);
+            line-height: 0.9;
+            letter-spacing: -0.035em;
+          }
+          h2 {
+            font-size: clamp(2.7rem, 9.5vw, 5.6rem);
+            line-height: 0.96;
+            letter-spacing: -0.03em;
+          }
+          h3 { font-size: clamp(1.6rem, 4vw, 2.2rem); line-height: 1.05; letter-spacing: -0.02em; }
+
+          em {
+            font-family: var(--serif);
+            font-style: italic;
+            font-weight: 400;
+            padding-inline-end: 0.06em;
+            color: var(--violet);
+          }
+          @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+            em {
+              color: transparent;
+              background: var(--grad);
+              -webkit-background-clip: text;
+              background-clip: text;
+              -webkit-box-decoration-break: clone;
+              box-decoration-break: clone;
+            }
+          }
+
+          .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.7rem;
+            margin-bottom: 1.4rem;
+            font-family: var(--mono);
+            font-size: 0.74rem;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--muted);
+          }
+          .eyebrow b {
+            padding: 0.22rem 0.6rem;
+            font-weight: 500;
+            color: var(--bg);
+            background: var(--ink);
+            border-radius: 99px;
+          }
+
+          .lead { font-size: clamp(1.12rem, 1rem + 0.7vw, 1.4rem); line-height: 1.55; max-width: 36rem; color: var(--ink-2); }
+          .sub-copy { max-width: 34rem; font-size: clamp(1.02rem, 1rem + 0.25vw, 1.15rem); color: var(--muted); }
+          .fine { font-size: 0.88rem; line-height: 1.55; color: var(--muted); }
+          .tag { font-family: var(--mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; }
+
+          /* ---------- reveal system (only active when JS runs) ---------- */
+          .line { display: block; overflow: hidden; padding: 0.06em 0.12em 0.2em; margin: -0.06em -0.12em -0.2em; }
+          .line > span { display: inline-block; }
+          .line:nth-child(2) > span { --i: 1; }
+          .line:nth-child(3) > span { --i: 2; }
+
+          .js .split .line > span {
+            transform: translateY(115%) rotate(3deg);
+            transform-origin: left bottom;
+            transition: transform 1.2s var(--ease) calc(var(--d, 0s) + var(--i, 0) * 0.12s);
+          }
+          .js .split.in .line > span { transform: none; }
+
+          .js .reveal {
+            opacity: 0;
+            transform: translateY(2rem);
+            transition: opacity 0.9s ease var(--d, 0s), transform 1s var(--ease) var(--d, 0s);
+          }
+          .js .reveal.in { opacity: 1; transform: none; }
+
+          /* ---------- progress + header ---------- */
+          .progress {
+            position: fixed;
+            inset: 0 0 auto 0;
+            height: 3px;
+            z-index: 90;
+            background: var(--grad);
+            transform: scaleX(var(--p, 0));
+            transform-origin: left;
+          }
+
+          .bar {
+            position: fixed;
+            inset: 0.7rem var(--pad) auto var(--pad);
+            z-index: 60;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.4rem 0.4rem 0.4rem 1.2rem;
+            border-radius: 99px;
+            border: 1px solid transparent;
+            transition: background 0.4s, border-color 0.4s, box-shadow 0.4s, color 0.4s;
+          }
+          .bar.scrolled {
+            background: rgba(255, 253, 249, 0.72);
+            -webkit-backdrop-filter: blur(18px) saturate(1.4);
+            backdrop-filter: blur(18px) saturate(1.4);
+            border-color: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 10px 30px -12px rgba(40, 20, 90, 0.28), 0 0 0 1px var(--line);
+          }
+          .menu-open .bar { color: var(--bg); background: transparent; border-color: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+          .logo {
+            font-family: var(--serif);
+            font-size: 1.7rem;
+            line-height: 1;
+            letter-spacing: -0.02em;
+            text-decoration: none;
+          }
+          .logo span { color: var(--pink); }
+
+          .menu-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.7rem;
+            cursor: pointer;
+            background: var(--ink);
+            color: var(--bg);
+            border: 0;
+            border-radius: 99px;
+            padding: 0.65rem 1rem 0.65rem 1.2rem;
+            font-size: 0.92rem;
+            font-weight: 500;
+            transition: background 0.3s, transform 0.3s var(--ease), color 0.3s;
+          }
+          .menu-btn:hover { background: var(--violet); }
+          .menu-open .menu-btn { background: var(--bg); color: var(--ink); }
+          .menu-icon { position: relative; width: 1rem; height: 0.55rem; }
+          .menu-icon i {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 1.5px;
+            background: currentColor;
+            border-radius: 2px;
+            transition: transform 0.5s var(--ease), top 0.5s var(--ease);
+          }
+          .menu-icon i:first-child { top: 0; }
+          .menu-icon i:last-child { top: calc(100% - 1.5px); }
+          .menu-open .menu-icon i:first-child { top: calc(50% - 0.75px); transform: rotate(45deg); }
+          .menu-open .menu-icon i:last-child { top: calc(50% - 0.75px); transform: rotate(-45deg); }
+
+          /* ---------- full-screen menu ---------- */
+          .menu {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 6rem var(--pad) 2rem;
+            background: var(--ink);
+            color: var(--bg);
+            overflow: hidden auto;
+            visibility: hidden;
+            clip-path: circle(0% at calc(100% - 3.6rem) 2.4rem);
+            transition: clip-path 0.9s cubic-bezier(0.7, 0, 0.2, 1), visibility 0s 0.9s;
+          }
+          .menu-open .menu {
+            visibility: visible;
+            clip-path: circle(150% at calc(100% - 3.6rem) 2.4rem);
+            transition: clip-path 0.9s cubic-bezier(0.7, 0, 0.2, 1), visibility 0s;
+          }
+          .menu-glow {
+            position: absolute;
+            width: clamp(20rem, 90vw, 46rem);
+            aspect-ratio: 1;
+            right: -25%;
+            bottom: -20%;
+            background: radial-gradient(circle, rgba(255, 79, 139, 0.45), rgba(108, 75, 255, 0.28) 45%, transparent 70%);
+            pointer-events: none;
+          }
+          .menu .big {
+            position: relative;
+            display: flex;
+            align-items: baseline;
+            gap: 1rem;
+            width: fit-content;
+            max-width: 100%;
+            font-family: var(--serif);
+            font-size: clamp(3rem, 13vw, 6.6rem);
+            line-height: 1.04;
+            letter-spacing: -0.03em;
+            text-decoration: none;
+            opacity: 0;
+            transform: translateY(1.5rem);
+            transition: opacity 0.4s, transform 0.4s, color 0.3s, padding 0.4s var(--ease);
+          }
+          .menu-open .menu .big {
+            opacity: 1;
+            transform: none;
+            transition: opacity 0.7s ease calc(0.3s + var(--i) * 0.07s), transform 0.8s var(--ease) calc(0.3s + var(--i) * 0.07s), color 0.3s, padding 0.4s var(--ease);
+          }
+          .menu .big small { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; color: rgba(246, 243, 238, 0.5); min-width: 1.8rem; }
+          .menu .big:hover { padding-left: 0.8rem; color: #ff8fb5; }
+          .menu .big em { background: var(--grad-lt); -webkit-background-clip: text; background-clip: text; }
+          .menu-foot { position: relative; display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; margin-top: 2.2rem; font-size: 1rem; color: rgba(246, 243, 238, 0.7); }
+
+          /* ---------- buttons ---------- */
+          .btn {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 1rem 1.55rem;
+            font-weight: 500;
+            font-size: 0.98rem;
+            text-decoration: none;
+            cursor: pointer;
+            background: var(--ink);
+            color: var(--bg);
+            border: 1px solid var(--ink);
+            border-radius: 99px;
+            box-shadow: 0 14px 28px -14px rgba(16, 13, 22, 0.6);
+            transition: transform 0.3s var(--ease), color 0.3s, border-color 0.3s, box-shadow 0.3s;
+          }
+          .btn::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background: var(--grad);
+            opacity: 0;
+            transition: opacity 0.35s;
+          }
+          .btn span { display: inline-block; transition: transform 0.4s var(--ease); }
+          .btn:hover { color: #fff; border-color: transparent; box-shadow: 0 18px 34px -14px rgba(108, 75, 255, 0.7); }
+          .btn:hover::before { opacity: 1; }
+          .btn:hover span { transform: rotate(45deg); }
+          .btn:active { transform: scale(0.97); }
+
+          .btn.ghost { background: transparent; color: var(--ink); border-color: rgba(16, 13, 22, 0.28); box-shadow: none; }
+          .btn.ghost::before { background: var(--ink); }
+          .btn.ghost:hover { color: var(--bg); box-shadow: none; }
+
+          .btn.light { background: var(--bg); color: var(--ink); border-color: var(--bg); box-shadow: none; }
+          .btn.light:hover { color: #fff; }
+
+          .btn.glow { background: var(--grad-lt); color: var(--ink); border-color: transparent; box-shadow: 0 18px 40px -16px rgba(255, 79, 139, 0.8); }
+          .btn.glow::before { background: #fff; }
+          .btn.glow:hover { color: var(--ink); box-shadow: 0 18px 40px -12px rgba(255, 143, 181, 0.9); }
+
+          .cta-row { display: flex; flex-wrap: wrap; gap: 0.9rem 1rem; margin-top: 2.1rem; }
+
+          /* ---------- glass bits ---------- */
+          .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin-bottom: 1.7rem;
+            padding: 0.5rem 1rem 0.5rem 0.85rem;
+            font-size: 0.86rem;
+            font-weight: 500;
+            background: rgba(255, 255, 255, 0.6);
+            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            border-radius: 99px;
+            box-shadow: 0 0 0 1px var(--line), 0 8px 24px -14px rgba(40, 20, 90, 0.35);
+          }
+          .pulse {
+            flex: none;
+            width: 0.55rem;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            background: #1bbf6a;
+            box-shadow: 0 0 0 0 rgba(27, 191, 106, 0.55);
+            animation: pulse 1.9s infinite;
+          }
+          @keyframes pulse { to { box-shadow: 0 0 0 0.7rem rgba(27, 191, 106, 0); } }
+
+          .glass {
+            position: absolute;
+            z-index: 3;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1rem;
+            font-size: 0.84rem;
+            font-weight: 500;
+            text-decoration: none;
+            white-space: nowrap;
+            background: rgba(255, 255, 255, 0.7);
+            -webkit-backdrop-filter: blur(14px) saturate(1.5);
+            backdrop-filter: blur(14px) saturate(1.5);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            border-radius: 99px;
+            box-shadow: 0 12px 30px -12px rgba(40, 20, 90, 0.4), 0 0 0 1px var(--line);
+            animation: bob 6s ease-in-out infinite;
+          }
+          .g1 { right: -0.2rem; top: 0.2rem; }
+          .g2 { left: 0.3rem; bottom: 1.8rem; animation-delay: -2.5s; }
+          .g3 { left: 50%; bottom: -0.4rem; translate: -50% 0; animation-delay: -1.5s; color: var(--ink); }
+          a.glass:hover { background: #fff; }
+          @keyframes bob { 50% { transform: translateY(-0.5rem); } }
+
+          /* ---------- hero ---------- */
+          .hero {
+            position: relative;
+            min-height: 100vh;
+            min-height: 100svh;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            align-items: center;
+            padding-block: 7rem 4.5rem;
+            overflow: clip;
+          }
+          .hero-grid {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-wrap: wrap;
+            gap: clamp(3rem, 6vw, 4.5rem);
+            align-items: center;
+          }
+          .hero-copy { flex: 1.7 1 min(100%, 28rem); min-width: 0; }
+          .hero-art { flex: 1 1 min(100%, 22rem); min-width: 0; }
+          .hero-copy .lead { margin-top: 1.8rem; }
+
+          .aurora { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+          .aurora i {
+            position: absolute;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            translate: calc(var(--mx, 0) * var(--k, 30) * 1px) calc(var(--my, 0) * var(--k, 30) * 1px);
+            transition: translate 1.2s var(--ease);
+            animation: drift 18s ease-in-out infinite alternate;
+          }
+          .a1 { --k: -50; width: clamp(24rem, 90vw, 56rem); top: -22%; right: -30%; background: radial-gradient(circle, rgba(108, 75, 255, 0.5), rgba(108, 75, 255, 0) 66%); }
+          .a2 { --k: 40; width: clamp(20rem, 80vw, 48rem); bottom: -22%; left: -28%; background: radial-gradient(circle, rgba(255, 79, 139, 0.38), rgba(255, 79, 139, 0) 66%); animation-duration: 22s; animation-delay: -6s; }
+          .a3 { --k: -30; width: clamp(14rem, 50vw, 30rem); top: 28%; left: 34%; background: radial-gradient(circle, rgba(255, 154, 77, 0.32), rgba(255, 154, 77, 0) 66%); animation-duration: 15s; animation-delay: -3s; }
+          @keyframes drift {
+            0% { transform: scale(1) rotate(0); }
+            100% { transform: scale(1.18) rotate(24deg) translateY(2rem); }
+          }
+
+          .hero-art { position: relative; max-width: 32rem; margin-inline: auto; padding: 1.4rem 0 1.8rem; }
+          .portrait {
+            position: relative;
+            background: linear-gradient(165deg, #ffffff 0%, #ece6ff 55%, #ffe3ee 100%);
+            border-radius: calc(var(--r) * 1.5);
+            box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.9) inset, 0 40px 70px -30px rgba(70, 40, 160, 0.55), 0 0 0 1px var(--line);
+            overflow: hidden;
+          }
+          /* the photo has a white backdrop, so multiply lets the tint show through seamlessly */
+          .portrait img { mix-blend-mode: multiply; width: 100%; }
+
+          .badge {
+            position: absolute;
+            z-index: 4;
+            top: -0.6rem;
+            left: -0.7rem;
+            width: clamp(5.4rem, 23vw, 7.6rem);
+            animation: spin 18s linear infinite;
+            filter: drop-shadow(0 12px 18px rgba(16, 13, 22, 0.25));
+          }
+          .badge-bg { fill: var(--ink); }
+          .badge-text { font-family: var(--mono); font-weight: 500; font-size: 15.5px; letter-spacing: 0.04em; fill: #f6f3ee; }
+          .badge-p {
+            position: absolute;
+            z-index: 5;
+            top: calc(-0.6rem + clamp(5.4rem, 23vw, 7.6rem) / 2);
+            left: calc(-0.7rem + clamp(5.4rem, 23vw, 7.6rem) / 2);
+            translate: -50% -50%;
+            font-family: var(--serif);
+            font-style: italic;
+            font-size: clamp(1.7rem, 6vw, 2.4rem);
+            line-height: 1;
+            color: transparent;
+            background: var(--grad-lt);
+            -webkit-background-clip: text;
+            background-clip: text;
+            padding-inline-end: 0.08em;
+          }
+          @keyframes spin { to { rotate: 360deg; } }
+
+          /* ---------- marquee ---------- */
+          .marquee {
+            overflow: hidden;
+            background: var(--ink);
+            color: var(--bg);
+            padding-block: clamp(0.9rem, 2.4vw, 1.5rem);
+          }
+          .marquee-track { display: flex; width: max-content; animation: slide 38s linear infinite; }
+          .marquee-track span {
+            font-family: var(--serif);
+            font-size: clamp(2rem, 6vw, 3.8rem);
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            white-space: nowrap;
+          }
+          .marquee-track b { font-size: 0.45em; vertical-align: middle; margin-inline: 0.5em; color: var(--pink); font-weight: 400; }
+          .marquee-track em { background: var(--grad-lt); -webkit-background-clip: text; background-clip: text; }
+          @keyframes slide { to { transform: translateX(-50%); } }
+          main { overflow-x: clip; }
+
+          /* ---------- sections ---------- */
+          .section { padding-block: clamp(5rem, 12vw, 9.5rem); }
+          .tint { background: var(--paper); border-block: 1px solid var(--line); }
+          .section h2 { margin-bottom: 1.6rem; }
+
+          /* ---------- featured project ---------- */
+          .feature {
+            position: relative;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+            gap: clamp(2rem, 5vw, 4rem);
+            align-items: center;
+            margin-top: 2.5rem;
+            padding: clamp(1.6rem, 5vw, 4.5rem);
+            color: var(--bg);
+            background: var(--ink);
+            border-radius: calc(var(--r) * 1.5);
+          }
+          .feature > * { position: relative; }
+          .feature-glow {
+            position: absolute !important;
+            width: clamp(22rem, 70vw, 44rem);
+            aspect-ratio: 1;
+            right: -20%;
+            top: -35%;
+            background: radial-gradient(circle, rgba(255, 79, 139, 0.5), rgba(108, 75, 255, 0.34) 45%, transparent 70%);
+            pointer-events: none;
+          }
+          .feature-copy { display: grid; gap: 1.2rem; justify-items: start; }
+          .feature-copy .tag { color: #ff8fb5; }
+          .feature-copy h3 { font-size: clamp(2.5rem, 8vw, 4.6rem); line-height: 0.96; letter-spacing: -0.03em; }
+          .feature-copy p { max-width: 34rem; color: rgba(246, 243, 238, 0.78); }
+          .feature-copy .role { color: rgba(246, 243, 238, 0.78); }
+          .feature-copy .role b { margin-right: 0.5rem; font-family: var(--mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--bg); }
+          .ticks { display: grid; gap: 0.7rem; color: rgba(246, 243, 238, 0.9); }
+          .ticks li { position: relative; padding-left: 1.8rem; }
+          .ticks li::before { content: "✦"; position: absolute; left: 0; top: 0.05em; font-size: 0.85em; color: #ff8fb5; }
+          .feature-art { position: relative; display: grid; place-items: center; padding-bottom: 2rem; }
+          .phone {
+            width: clamp(10rem, 44vw, 13rem);
+            border: 0.5rem solid #2a2335;
+            border-radius: 2.2rem;
+            overflow: hidden;
+            background: #2a2335;
+            box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18), 0 40px 70px -20px rgba(255, 79, 139, 0.55);
+            rotate: -4deg;
+            animation: float 8s ease-in-out infinite;
+          }
+          @keyframes float { 50% { translate: 0 -0.7rem; } }
+
+          .sub-head {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+            gap: 1.5rem 3rem;
+            align-items: end;
+            margin-top: clamp(5rem, 10vw, 8rem);
+            margin-bottom: 2.5rem;
+          }
+          .sub-head h2 { margin-bottom: 0; font-size: clamp(2.4rem, 8vw, 4.6rem); }
+
+          /* ---------- demo carousel (native scroll-snap, no media queries) ---------- */
+          .rail {
+            display: flex;
+            gap: clamp(1rem, 2.5vw, 1.6rem);
+            overflow-x: auto;
+            overscroll-behavior-x: contain;
+            scroll-snap-type: x mandatory;
+            padding-inline: max(var(--pad), calc((100% - var(--max)) / 2));
+            scroll-padding-inline: max(var(--pad), calc((100% - var(--max)) / 2));
+            padding-block: 0.5rem 1.5rem;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+          }
+          .rail::-webkit-scrollbar { display: none; }
+          .rail > li { flex: 0 0 min(78vw, 23rem); scroll-snap-align: start; }
+
+          .demo {
+            position: relative;
+            display: block;
+            height: 100%;
+            aspect-ratio: 4 / 5;
+            overflow: hidden;
+            color: #fff;
+            text-decoration: none;
+            background: linear-gradient(160deg, var(--c1, #ddd), var(--c2, #bbb));
+            border-radius: var(--r);
+            box-shadow: 0 30px 50px -30px rgba(40, 20, 90, 0.5), 0 0 0 1px var(--line);
+            transition: transform 0.6s var(--ease), box-shadow 0.6s;
+          }
+          .demo:hover, .demo:focus-visible { transform: translateY(-0.5rem); box-shadow: 0 40px 60px -28px rgba(108, 75, 255, 0.55), 0 0 0 1px var(--line); }
+          .demo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+          .demo:hover > img { transform: scale(1.07); }
+          .demo:not(.next)::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(16, 13, 22, 0) 38%, rgba(16, 13, 22, 0.88) 100%);
+          }
+          .demo-num, .demo-go {
+            position: absolute;
+            z-index: 2;
+            top: 0.9rem;
+            display: grid;
+            place-items: center;
+            color: var(--ink);
+            background: rgba(255, 255, 255, 0.78);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+          }
+          .demo-num { left: 0.9rem; padding: 0.25rem 0.7rem; font-family: var(--mono); font-size: 0.74rem; font-weight: 500; border-radius: 99px; }
+          .demo-go { right: 0.9rem; width: 2.8rem; aspect-ratio: 1; font-size: 1.15rem; border-radius: 50%; transition: transform 0.5s var(--ease), background 0.3s, color 0.3s; }
+          .demo:hover .demo-go { transform: rotate(45deg); background: var(--ink); color: #fff; }
+          .demo-body { position: absolute; z-index: 2; inset: auto 0 0 0; display: grid; gap: 0.35rem; padding: 1.4rem 1.4rem 1.5rem; line-height: 1.45; font-size: 0.95rem; color: rgba(255, 255, 255, 0.85); }
+          .demo-body .tag { color: #ffc38a; }
+          .demo-body b { font-family: var(--serif); font-weight: 400; font-size: clamp(1.9rem, 6vw, 2.3rem); line-height: 1; letter-spacing: -0.01em; color: #fff; }
+
+          .demo.next {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: clamp(1.4rem, 3vw, 1.8rem);
+            background: var(--ink);
+          }
+          .demo.next::before {
+            content: "";
+            position: absolute;
+            width: 120%;
+            aspect-ratio: 1;
+            right: -50%;
+            bottom: -40%;
+            background: radial-gradient(circle, rgba(255, 79, 139, 0.75), rgba(108, 75, 255, 0.5) 45%, transparent 70%);
+          }
+          .demo.next > * { position: relative; }
+          .demo.next .tag { color: #ff8fb5; }
+          .demo.next .next-big { font-family: var(--serif); font-size: clamp(2.6rem, 9vw, 3.6rem); line-height: 0.96; letter-spacing: -0.03em; }
+          .demo.next em { background: var(--grad-lt); -webkit-background-clip: text; background-clip: text; }
+          .demo.next .demo-go { position: relative; inset: auto; width: 3.4rem; align-self: flex-start; }
+
+          .rail-ui { display: flex; align-items: center; gap: 1.5rem; margin-top: 0.5rem; }
+          .rail-track { flex: 1; height: 2px; background: var(--line); border-radius: 2px; overflow: hidden; }
+          .rail-track i { display: block; height: 100%; background: var(--grad); transform: scaleX(var(--rp, 0.2)); transform-origin: left; transition: transform 0.15s linear; }
+          .rail-btns { display: flex; gap: 0.6rem; }
+          .rail-btns button {
+            display: grid;
+            place-items: center;
+            width: 3rem;
+            aspect-ratio: 1;
+            font-size: 1.15rem;
+            cursor: pointer;
+            background: transparent;
+            border: 1px solid rgba(16, 13, 22, 0.28);
+            border-radius: 50%;
+            transition: background 0.25s, color 0.25s, transform 0.3s var(--ease);
+          }
+          .rail-btns button:hover { background: var(--ink); color: var(--bg); }
+          .rail-btns button:active { transform: scale(0.92); }
+
+          /* ---------- shared: oversized section headlines ---------- */
+          .mega { font-size: clamp(3rem, 12.5vw, 7.6rem); line-height: 0.92; letter-spacing: -0.035em; margin-bottom: 1.8rem; }
+          .mega em { background-size: 220% 100%; animation: sheen 7s ease-in-out infinite alternate; }
+          @keyframes sheen { to { background-position: 100% 0; } }
+
+          /* ---------- services ---------- */
+          .services { --sx: clamp(1rem, 3vw, 2rem); margin-top: clamp(2.5rem, 6vw, 4rem); }
+          .svc {
+            position: relative;
+            isolation: isolate;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem clamp(1.5rem, 4vw, 3rem);
+            margin-inline: calc(-1 * var(--sx));
+            padding: clamp(1.8rem, 4vw, 2.8rem) var(--sx);
+            border-top: 1px solid var(--line);
+            transition: border-color 0.4s;
+          }
+          .svc:last-child { border-bottom: 1px solid var(--line); }
+          .svc::before {
+            content: "";
+            position: absolute;
+            inset: -1px 0;
+            z-index: -1;
+            background: var(--ink);
+            border-radius: var(--r);
+            transform: scaleY(0);
+            transform-origin: bottom;
+            transition: transform 0.65s var(--ease);
+          }
+          .svc:hover::before, .svc.lit::before { transform: scaleY(1); }
+          .svc:hover, .svc.lit { border-color: transparent; }
+          .svc-n {
+            flex: 0 0 3.4rem;
+            font-family: var(--serif);
+            font-style: italic;
+            font-size: 1.9rem;
+            line-height: 1.1;
+            color: var(--violet);
+          }
+          @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+            .svc-n { color: transparent; background: var(--grad); -webkit-background-clip: text; background-clip: text; padding-right: 0.1em; }
+            .svc:hover .svc-n, .svc.lit .svc-n { background: var(--grad-lt); -webkit-background-clip: text; background-clip: text; }
+          }
+          .svc-main { flex: 3 1 min(100%, 22rem); display: grid; gap: 0.5rem; align-content: start; }
+          .svc h3 { font-size: clamp(2.5rem, 8vw, 4.8rem); line-height: 0.95; letter-spacing: -0.03em; transition: color 0.5s; }
+          .svc-hook { margin-top: 0.5rem; font-size: clamp(1.1rem, 1rem + 0.5vw, 1.35rem); font-weight: 500; line-height: 1.3; transition: color 0.5s; }
+          .svc-main p:not(.svc-hook) { max-width: 34rem; color: var(--muted); transition: color 0.5s; }
+          .chips { flex: 1 1 min(100%, 14rem); display: flex; flex-wrap: wrap; align-content: flex-start; gap: 0.5rem; padding-top: 0.6rem; }
+          .chips span {
+            padding: 0.38rem 0.9rem;
+            font-size: 0.82rem;
+            font-weight: 500;
+            background: var(--bg);
+            border: 1px solid var(--line);
+            border-radius: 99px;
+            transition: background 0.4s, color 0.4s, border-color 0.4s;
+          }
+          .svc:hover h3, .svc.lit h3 { color: var(--bg); }
+          .svc:hover .svc-hook, .svc.lit .svc-hook { color: #ffc38a; }
+          .svc:hover .svc-main p:not(.svc-hook), .svc.lit .svc-main p:not(.svc-hook) { color: rgba(246, 243, 238, 0.78); }
+          .svc:hover .chips span, .svc.lit .chips span { color: var(--bg); background: rgba(255, 255, 255, 0.08); border-color: rgba(246, 243, 238, 0.3); }
+
+          /* ---------- tools & technologies ---------- */
+          .stack {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+            gap: clamp(2.2rem, 4vw, 3rem) clamp(2rem, 5vw, 4rem);
+            margin-top: clamp(2.5rem, 6vw, 4rem);
+          }
+          .cat-title {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            margin-bottom: 1rem;
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            font-weight: 500;
+            line-height: 1.35;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--muted);
+            text-wrap: pretty;
+          }
+          .cat-title::after { content: ""; flex: 1; min-width: 1.5rem; height: 1px; background: var(--line); }
+          .logos { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+          .tool {
+            position: relative;
+            display: grid;
+            place-items: center;
+            width: 3.5rem;
+            aspect-ratio: 1;
+            padding: 0;
+            cursor: pointer;
+            background: transparent;
+            border: 0;
+            border-radius: 1.1rem;
+            -webkit-tap-highlight-color: transparent;
+            transition: background 0.3s, opacity 0.3s;
+          }
+          .tool img { width: 2rem; height: 2rem; object-fit: contain; transition: transform 0.45s var(--ease); }
+          .tool:hover, .tool:focus-visible, .tool.show { background: rgba(16, 13, 22, 0.05); }
+          .tool:hover img, .tool:focus-visible img, .tool.show img { transform: scale(1.14); }
+          .tool:focus-visible { outline-offset: 2px; }
+          .can-hover .logos:has(.tool:hover) .tool:not(:hover) { opacity: 0.4; }
+          .tool--text { width: auto; min-width: 3.5rem; padding-inline: 0.6rem; }
+          .tool-text { font-family: var(--mono); font-size: 0.68rem; font-weight: 500; line-height: 1.2; text-align: center; white-space: nowrap; color: var(--ink-2); }
+          .tip {
+            position: absolute;
+            z-index: 5;
+            bottom: calc(100% + 0.3rem);
+            left: 50%;
+            padding: 0.38rem 0.75rem;
+            font-family: var(--mono);
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            white-space: nowrap;
+            color: var(--bg);
+            background: var(--ink);
+            border-radius: 99px;
+            opacity: 0;
+            pointer-events: none;
+            transform: translate(calc(-50% + var(--tx, 0px)), 0.3rem);
+            transition: opacity 0.2s, transform 0.3s var(--ease);
+          }
+          .tool:hover .tip, .tool:focus-visible .tip, .tool.show .tip { opacity: 1; transform: translate(calc(-50% + var(--tx, 0px)), 0); }
+          .tools-note { max-width: 40rem; margin-top: clamp(2rem, 5vw, 3rem); }
+
+          /* ---------- process: a timeline that fills as you scroll ---------- */
+          .steps {
+            --P: clamp(3rem, 10vw, 6.5rem);
+            --prog: 0;
+            position: relative;
+            margin-top: clamp(3rem, 7vw, 5rem);
+            padding-left: var(--P);
+          }
+          .steps::before, .steps::after { content: ""; position: absolute; left: 0.55rem; top: 0.5rem; bottom: 0.5rem; width: 2px; border-radius: 2px; }
+          .steps::before { background: var(--line); }
+          .steps::after { background: linear-gradient(180deg, #6c4bff, #ff4f8b 60%, #ff9a4d); transform-origin: top; transform: scaleY(var(--prog)); }
+          .steps li {
+            position: relative;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 0.4rem clamp(1.2rem, 4vw, 3.5rem);
+            padding-block: clamp(1.6rem, 4vw, 2.8rem);
+          }
+          .steps li::before {
+            content: "";
+            position: absolute;
+            left: calc(-1 * var(--P) + 0.55rem + 1px);
+            top: calc(clamp(1.6rem, 4vw, 2.8rem) + 1.1rem);
+            translate: -50% 0;
+            width: 1.05rem;
+            aspect-ratio: 1;
+            background: var(--paper);
+            border: 2px solid var(--line);
+            border-radius: 50%;
+            transition: background 0.5s, border-color 0.5s, box-shadow 0.5s, scale 0.5s var(--ease);
+          }
+          .steps li.done::before { background: var(--pink); border-color: var(--pink); box-shadow: 0 0 0 0.45rem rgba(255, 79, 139, 0.18); scale: 1.12; }
+          .js .steps li { opacity: 0.25; transition: opacity 0.7s; }
+          .js .steps li.done { opacity: 1; }
+          .steps li:nth-child(1) { --k: 0%; }
+          .steps li:nth-child(2) { --k: 20%; }
+          .steps li:nth-child(3) { --k: 40%; }
+          .steps li:nth-child(4) { --k: 60%; }
+          .steps li:nth-child(5) { --k: 80%; }
+          .steps li:nth-child(6) { --k: 100%; }
+          .step-n {
+            flex: 0 0 auto;
+            font-family: var(--serif);
+            font-style: italic;
+            font-size: clamp(4.5rem, 15vw, 8.5rem);
+            line-height: 0.85;
+            letter-spacing: -0.04em;
+            padding-right: 0.1em;
+            color: var(--violet);
+          }
+          @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+            .step-n { color: transparent; background: var(--grad); background-size: 600% 100%; background-position: var(--k) 0; -webkit-background-clip: text; background-clip: text; }
+          }
+          .steps li > div { flex: 1 1 min(100%, 16rem); display: grid; gap: 0.5rem; }
+          .steps h3 { font-size: clamp(2.1rem, 6.5vw, 3.6rem); line-height: 0.98; letter-spacing: -0.03em; }
+          .steps p { max-width: 28rem; font-size: clamp(1.02rem, 1rem + 0.3vw, 1.18rem); color: var(--muted); }
+
+          /* ---------- about: a statement that lights up as you read ---------- */
+          .statement {
+            max-width: 26em;
+            font-family: var(--serif);
+            font-size: clamp(2.2rem, 6.6vw, 4.8rem);
+            line-height: 1.06;
+            letter-spacing: -0.025em;
+            text-wrap: pretty;
+          }
+          .statement .hot { font-weight: 400; font-style: italic; color: var(--violet); }
+          .statement .hot2 { color: var(--pink); }
+          .js .statement .w { opacity: 0.15; transition: opacity 0.45s; }
+          .js .statement .w.lit { opacity: 1; }
+          .about-copy { columns: 2 19rem; column-gap: clamp(2rem, 5vw, 4rem); margin-top: clamp(2.5rem, 6vw, 4.5rem); font-size: clamp(1.05rem, 1rem + 0.35vw, 1.22rem); color: var(--ink-2); }
+          .about-copy p { break-inside: avoid; margin-bottom: 1.2rem; }
+          .values {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+            gap: clamp(1rem, 2.5vw, 1.5rem);
+            margin-top: clamp(3rem, 7vw, 5rem);
+          }
+          .values li {
+            display: grid;
+            gap: 0.6rem;
+            align-content: end;
+            min-height: 17rem;
+            padding: clamp(1.4rem, 3vw, 2rem);
+            background: var(--g);
+            border-radius: var(--r);
+            box-shadow: 0 0 0 1px var(--line);
+            transition: transform 0.7s var(--ease), box-shadow 0.7s;
+          }
+          .values li:hover { transform: translateY(-0.5rem) rotate(-0.8deg); box-shadow: 0 0 0 1px var(--line), 0 30px 50px -28px rgba(70, 40, 160, 0.5); }
+          .values li:nth-child(1) { --g: linear-gradient(160deg, #efe9ff, #cfc1ff); }
+          .values li:nth-child(2) { --g: linear-gradient(160deg, #ffe9f1, #ffbad5); }
+          .values li:nth-child(3) { --g: linear-gradient(160deg, #fff0e2, #ffcc9f); }
+          .val-n { font-family: var(--serif); font-style: italic; font-size: 1.5rem; color: rgba(16, 13, 22, 0.45); }
+          .values b { font-family: var(--serif); font-weight: 400; font-size: clamp(2.5rem, 7vw, 3.5rem); line-height: 0.98; letter-spacing: -0.03em; }
+          .values li > span:last-child { max-width: 20rem; color: var(--ink-2); }
+
+          /* ---------- faq: big questions, smooth accordion ---------- */
+          :root { interpolate-size: allow-keywords; }
+          .faq-wrap {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+            gap: 3rem clamp(2rem, 6vw, 5rem);
+            align-items: start;
+          }
+          .faq-side { display: grid; gap: 1.4rem; justify-items: start; }
+          .faq-side h2, .faq-side .eyebrow { margin-bottom: 0; }
+          .faq { border-bottom: 1px solid var(--line); }
+          .faq details { border-top: 1px solid var(--line); }
+          .faq summary {
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            align-items: baseline;
+            gap: 0.4rem clamp(0.8rem, 2vw, 1.4rem);
+            padding: clamp(1.2rem, 3vw, 1.7rem) 0;
+            cursor: pointer;
+            list-style: none;
+            transition: color 0.3s;
+          }
+          .faq summary::-webkit-details-marker { display: none; }
+          .q-n { font-family: var(--mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em; color: var(--muted); transition: color 0.3s; }
+          .q { font-family: var(--serif); font-size: clamp(1.45rem, 3.8vw, 2.05rem); line-height: 1.12; letter-spacing: -0.015em; text-wrap: balance; }
+          .faq summary:hover { color: var(--violet); }
+          .faq details[open] .q-n { color: var(--pink); }
+          .faq summary i {
+            position: relative;
+            align-self: center;
+            flex: none;
+            width: 2.2rem;
+            aspect-ratio: 1;
+            border: 1px solid rgba(16, 13, 22, 0.28);
+            border-radius: 50%;
+            transition: transform 0.5s var(--ease), background 0.3s, border-color 0.3s, color 0.3s;
+          }
+          .faq summary i::before, .faq summary i::after { content: ""; position: absolute; inset: 50% 28%; height: 1.5px; margin-top: -0.75px; background: currentColor; transition: transform 0.5s var(--ease); }
+          .faq summary i::after { transform: rotate(90deg); }
+          .faq details[open] summary i { transform: rotate(180deg); background: var(--ink); border-color: var(--ink); color: var(--bg); }
+          .faq details[open] summary i::after { transform: rotate(0); }
+          .faq details p { max-width: 38rem; margin-left: calc(2.2ch + clamp(0.8rem, 2vw, 1.4rem)); padding: 0 3rem 1.7rem 0; font-size: clamp(1.02rem, 1rem + 0.25vw, 1.15rem); color: var(--muted); }
+          .faq details::details-content { block-size: 0; overflow: clip; transition: block-size 0.55s var(--ease), content-visibility 0.55s allow-discrete; }
+          .faq details[open]::details-content { block-size: auto; }
+
+          /* ---------- contact ---------- */
+          .contact {
+            position: relative;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+            gap: 2.8rem clamp(2rem, 5vw, 4rem);
+            padding: clamp(1.6rem, 5vw, 4.5rem);
+            color: var(--bg);
+            background: var(--ink);
+            border-radius: calc(var(--r) * 1.5);
+          }
+          .contact > * { position: relative; }
+          .contact-glow {
+            position: absolute !important;
+            width: clamp(22rem, 70vw, 44rem);
+            aspect-ratio: 1;
+            left: -22%;
+            bottom: -40%;
+            background: radial-gradient(circle, rgba(108, 75, 255, 0.55), rgba(255, 79, 139, 0.3) 48%, transparent 70%);
+            pointer-events: none;
+          }
+          .contact .eyebrow { color: rgba(246, 243, 238, 0.65); }
+          .contact .eyebrow b { color: var(--ink); background: var(--bg); }
+          .contact .lead { color: rgba(246, 243, 238, 0.82); }
+          .contact em { background: var(--grad-lt); -webkit-background-clip: text; background-clip: text; }
+          .contact-copy { display: grid; align-content: start; gap: 1.5rem; }
+          .contact-copy h2, .contact-copy .eyebrow { margin-bottom: 0; }
+          .contact-links { display: grid; gap: 0.4rem; font-size: clamp(0.95rem, 4.2vw, 1.3rem); font-weight: 500; }
+          .contact-links a { width: fit-content; text-decoration-thickness: 1px; text-underline-offset: 0.35rem; overflow-wrap: anywhere; transition: color 0.25s; }
+          .contact-links a:hover { color: #ff8fb5; }
+
+          .form { display: grid; gap: 1.1rem; align-content: start; }
+          .form label { display: grid; gap: 0.45rem; font-family: var(--mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(246, 243, 238, 0.7); }
+          .form input, .form select, .form textarea {
+            width: 100%;
+            padding: 0.95rem 1.1rem;
+            font-family: var(--sans);
+            font-size: 1rem;
+            letter-spacing: 0;
+            text-transform: none;
+            color: var(--bg);
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(246, 243, 238, 0.22);
+            border-radius: 1rem;
+            transition: border-color 0.25s, background 0.25s, box-shadow 0.25s;
+          }
+          .form select option { color: var(--ink); }
+          .form textarea { resize: vertical; min-height: 7.5rem; }
+          .form ::placeholder { color: rgba(246, 243, 238, 0.42); }
+          .form input:hover, .form select:hover, .form textarea:hover { border-color: rgba(246, 243, 238, 0.5); }
+          .form input:focus-visible, .form select:focus-visible, .form textarea:focus-visible { outline: none; border-color: #ff8fb5; background: rgba(255, 255, 255, 0.1); box-shadow: 0 0 0 4px rgba(255, 143, 181, 0.18); }
+          .form .btn { justify-self: start; }
+          .form .fine { color: rgba(246, 243, 238, 0.6); }
+
+          /* ---------- footer ---------- */
+          .footer { padding-block: 1rem 0; overflow: clip; }
+          .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+          .wordmark {
+            display: block;
+            margin-top: clamp(1rem, 4vw, 2.5rem);
+            font-family: var(--serif);
+            font-size: clamp(4rem, 21vw, 19rem);
+            line-height: 0.82;
+            letter-spacing: -0.04em;
+            text-align: center;
+            text-decoration: none;
+            white-space: nowrap;
+            padding-bottom: 0.08em;
+            color: rgba(16, 13, 22, 0.14);
+            background: linear-gradient(180deg, rgba(16, 13, 22, 0.88) 0%, rgba(16, 13, 22, 0.04) 92%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            transition: letter-spacing 0.8s var(--ease);
+          }
+          .wordmark:hover { letter-spacing: -0.02em; }
+          .wordmark span { -webkit-text-fill-color: transparent; }
+
+          /* ---------- reduced motion (class added by main.js) ---------- */
+          .rm { scroll-behavior: auto; }
+          .rm *, .rm *::before, .rm *::after {
+            animation: none !important;
+            transition-duration: 0.01ms !important;
+            transition-delay: 0s !important;
+            scroll-behavior: auto !important;
+          }
+          .rm .reveal, .rm .split .line > span, .rm .statement .w, .rm .steps li { opacity: 1 !important; transform: none !important; }
+          __PORTFOLIO_EOF__
+          echo "wrote styles.css"
+
+          mkdir -p "$(dirname "src/main.js")"
+          cat > "src/main.js" <<'__PORTFOLIO_EOF__'
+          // Princess Immanuel — portfolio interactions.
+          // Everything here is progressive enhancement: the page works without it.
+
+          const root = document.documentElement;
+          const $ = (s, el = document) => el.querySelector(s);
+          const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+
+          // Motion preference is read here (not in CSS) so the stylesheet needs no media queries.
+          const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          if (reduce) root.classList.add("rm");
+
+          // ---------- footer year ----------
+          const year = $("#year");
+          if (year) year.textContent = new Date().getFullYear();
+
+          // ---------- full-screen menu ----------
+          const menuBtn = $(".menu-btn");
+          const menu = $("#menu");
+          const menuLabel = $(".menu-label");
+
+          function setMenu(open) {
+            root.classList.toggle("menu-open", open);
+            menuBtn.setAttribute("aria-expanded", String(open));
+            menuLabel.textContent = open ? "Close" : "Menu";
+            if (open) {
+              setTimeout(() => $("a", menu)?.focus({ preventScroll: true }), 50);
+            } else if (menu.contains(document.activeElement)) {
+              menuBtn.focus({ preventScroll: true });
+            }
+          }
+          menuBtn.addEventListener("click", () => setMenu(!root.classList.contains("menu-open")));
+          window.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && root.classList.contains("menu-open")) setMenu(false);
+          });
+
+          // ---------- in-page navigation ----------
+          // Native hash jumps get lost on phones while the page is scroll-locked behind the menu,
+          // so every in-page link scrolls with our own animation, aimed at the live position of its target.
+          let scrollRun = 0;
+          const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+          function scrollToTarget(el) {
+            const run = ++scrollRun;
+            const offset = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+            const goal = () => Math.max(0, el.getBoundingClientRect().top + scrollY - offset);
+            const jump = (y) => window.scrollTo({ top: y, left: 0, behavior: "instant" });
+            const start = scrollY;
+            if (reduce || Math.abs(goal() - start) < 4) {
+              jump(goal());
+              return;
+            }
+            const dur = Math.min(1500, 500 + Math.abs(goal() - start) * 0.1);
+            const t0 = performance.now();
+            const stop = () => {
+              scrollRun++;
+              removeEventListener("wheel", stop);
+              removeEventListener("touchstart", stop);
+            };
+            addEventListener("wheel", stop, { passive: true, once: true });
+            addEventListener("touchstart", stop, { passive: true, once: true });
+            (function step(now) {
+              if (run !== scrollRun) return;
+              const t = Math.min(1, (now - t0) / dur);
+              const end = goal(); // re-measured every frame, so late layout changes can't leave us short
+              jump(start + (end - start) * ease(t));
+              if (t < 1) requestAnimationFrame(step);
+              else {
+                jump(goal());
+                setTimeout(() => run === scrollRun && jump(goal()), 350); // settle after lazy content
+                removeEventListener("wheel", stop);
+                removeEventListener("touchstart", stop);
+              }
+            })(t0);
+          }
+
+          document.addEventListener("click", (e) => {
+            const a = e.target.closest?.('a[href^="#"]');
+            if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
+            const hash = a.getAttribute("href");
+            if (hash.length < 2) return;
+            const el = document.getElementById(a.dataset.scroll || hash.slice(1));
+            if (!el) return;
+            e.preventDefault();
+            const wasOpen = root.classList.contains("menu-open");
+            if (wasOpen) setMenu(false); // releases the scroll lock first
+            // wait a beat after unlocking so the browser has a normal scrollable page to move
+            setTimeout(() => {
+              scrollToTarget(el);
+              history.pushState(null, "", hash);
+            }, wasOpen ? 120 : 0);
+          });
+
+          // ---------- scroll reveals ----------
+          $$(".stagger").forEach((group) => {
+            [...group.children].forEach((child, i) => child.style.setProperty("--d", `${i * 0.09}s`));
+          });
+
+          const revealables = $$(".split, .reveal");
+          if ("IntersectionObserver" in window) {
+            const io = new IntersectionObserver(
+              (entries) => {
+                entries.forEach((en) => {
+                  if (en.isIntersecting) {
+                    en.target.classList.add("in");
+                    io.unobserve(en.target);
+                  }
+                });
+              },
+              { threshold: 0.15, rootMargin: "0px 0px -6% 0px" }
+            );
+            revealables.forEach((el) => io.observe(el));
+          } else {
+            revealables.forEach((el) => el.classList.add("in"));
+          }
+
+          // ---------- scroll-fed effects: process timeline + about statement ----------
+          const clamp01 = (n) => Math.min(1, Math.max(0, n));
+          const stepsEl = $("#steps");
+          const stepItems = stepsEl ? $$("li", stepsEl) : [];
+
+          // split the about statement into words so they can light up one by one
+          const statement = $("#statement");
+          const words = [];
+          if (statement) {
+            const wrap = (node) => {
+              [...node.childNodes].forEach((n) => {
+                if (n.nodeType === 3) {
+                  const frag = document.createDocumentFragment();
+                  n.textContent.split(/(\s+)/).forEach((part) => {
+                    if (!part) return;
+                    if (/^\s+$/.test(part)) return frag.append(part);
+                    const w = document.createElement("span");
+                    w.className = "w";
+                    w.textContent = part;
+                    words.push(w);
+                    frag.append(w);
+                  });
+                  n.replaceWith(frag);
+                } else if (n.nodeType === 1) wrap(n);
+              });
+            };
+            wrap(statement);
+          }
+
+          let litCount = -1;
+          function updateFx() {
+            const vh = innerHeight;
+            if (stepsEl) {
+              const r = stepsEl.getBoundingClientRect();
+              stepsEl.style.setProperty("--prog", clamp01((vh * 0.62 - r.top) / r.height).toFixed(4));
+              stepItems.forEach((li) => li.classList.toggle("done", li.getBoundingClientRect().top < vh * 0.62));
+            }
+            if (words.length) {
+              const r = statement.getBoundingClientRect();
+              const p = clamp01((vh * 0.88 - r.top) / (r.height + vh * 0.4));
+              const count = Math.round(p * words.length * 1.08);
+              if (count !== litCount) {
+                litCount = count;
+                words.forEach((w, i) => w.classList.toggle("lit", i < count));
+              }
+            }
+          }
+          window.addEventListener("resize", updateFx);
+
+          // service rows light up as they pass the middle of the screen on touch devices (hover does it on desktop)
+          if (!window.matchMedia("(hover: hover)").matches && "IntersectionObserver" in window) {
+            const lit = new IntersectionObserver(
+              (entries) => entries.forEach((en) => en.target.classList.toggle("lit", en.isIntersecting)),
+              { rootMargin: "-40% 0px -40% 0px" }
+            );
+            $$(".svc").forEach((el) => lit.observe(el));
+          }
+
+          // ---------- header state, progress bar ----------
+          const bar = $(".bar");
+          const progress = $(".progress");
+          let ticking = false;
+
+          function onScroll() {
+            const max = root.scrollHeight - innerHeight;
+            progress.style.setProperty("--p", max > 0 ? (scrollY / max).toFixed(4) : 0);
+            bar.classList.toggle("scrolled", scrollY > 24);
+            updateFx();
+            ticking = false;
+          }
+          window.addEventListener(
+            "scroll",
+            () => {
+              if (!ticking) {
+                ticking = true;
+                requestAnimationFrame(onScroll);
+              }
+            },
+            { passive: true }
+          );
+          onScroll();
+
+          // ---------- hero: aurora follows the pointer ----------
+          const hero = $(".hero");
+          if (!reduce && hero) {
+            hero.addEventListener("pointermove", (e) => {
+              if (e.pointerType !== "mouse") return;
+              const r = hero.getBoundingClientRect();
+              hero.style.setProperty("--mx", (((e.clientX - r.left) / r.width) * 2 - 1).toFixed(3));
+              hero.style.setProperty("--my", (((e.clientY - r.top) / r.height) * 2 - 1).toFixed(3));
+            });
+          }
+
+          // ---------- magnetic buttons (mouse only) ----------
+          if (!reduce) {
+            $$(".magnetic").forEach((el) => {
+              el.addEventListener("pointermove", (e) => {
+                if (e.pointerType !== "mouse") return;
+                const r = el.getBoundingClientRect();
+                const x = (e.clientX - r.left - r.width / 2) * 0.22;
+                const y = (e.clientY - r.top - r.height / 2) * 0.3;
+                el.style.transform = `translate(${x}px, ${y}px)`;
+              });
+              el.addEventListener("pointerleave", () => (el.style.transform = ""));
+            });
+          }
+
+          // ---------- demo carousel: progress line + arrow buttons ----------
+          const rail = $("#rail");
+          if (rail) {
+            const ui = $(".rail-ui");
+            const updateRail = () => {
+              const max = rail.scrollWidth - rail.clientWidth;
+              const visible = rail.clientWidth / rail.scrollWidth;
+              const p = max > 0 ? rail.scrollLeft / max : 0;
+              // line shows how far through the rail you are, never shorter than the visible share
+              ui.style.setProperty("--rp", (visible + (1 - visible) * p).toFixed(4));
+            };
+            rail.addEventListener("scroll", () => requestAnimationFrame(updateRail), { passive: true });
+            window.addEventListener("resize", updateRail);
+            updateRail();
+
+            $$("[data-dir]", ui).forEach((btn) =>
+              btn.addEventListener("click", () => {
+                const card = rail.firstElementChild;
+                const step = card.getBoundingClientRect().width + parseFloat(getComputedStyle(rail).columnGap || 0);
+                rail.scrollBy({ left: Number(btn.dataset.dir) * step, behavior: reduce ? "auto" : "smooth" });
+              })
+            );
+          }
+
+          // ---------- tools: tooltips (hover, focus, tap) + text fallback if a logo file is missing ----------
+          if (window.matchMedia("(hover: hover)").matches) root.classList.add("can-hover");
+
+          const tools = $$(".tool");
+          function placeTip(btn) {
+            const tip = $(".tip", btn);
+            if (!tip) return;
+            tip.style.setProperty("--tx", "0px");
+            const r = tip.getBoundingClientRect();
+            const edge = 10;
+            let shift = 0;
+            if (r.left < edge) shift = edge - r.left;
+            else if (r.right > innerWidth - edge) shift = innerWidth - edge - r.right;
+            tip.style.setProperty("--tx", `${shift.toFixed(1)}px`);
+          }
+          let tapTimer;
+          tools.forEach((btn) => {
+            ["pointerenter", "focus"].forEach((ev) => btn.addEventListener(ev, () => placeTip(btn)));
+            btn.addEventListener("click", () => {
+              const open = btn.classList.contains("show");
+              tools.forEach((b) => b.classList.remove("show"));
+              clearTimeout(tapTimer);
+              if (!open) {
+                placeTip(btn);
+                btn.classList.add("show");
+                tapTimer = setTimeout(() => btn.classList.remove("show"), 2200);
+              }
+            });
+            const img = $("img", btn);
+            const fallback = () => {
+              if (!img.isConnected) return;
+              const t = document.createElement("span");
+              t.className = "tool-text";
+              t.textContent = btn.getAttribute("aria-label");
+              btn.classList.add("tool--text");
+              img.replaceWith(t);
+            };
+            img.addEventListener("error", fallback, { once: true });
+            if (img.complete && img.naturalWidth === 0 && img.currentSrc) fallback();
+          });
+          document.addEventListener("click", (e) => {
+            if (!e.target.closest?.(".tool")) tools.forEach((b) => b.classList.remove("show"));
+          });
+
+          // ---------- contact form: prepares an email draft, nothing is sent ----------
+          const form = $("#contact-form");
+          const note = $("#form-note");
+          const EMAIL = "divineimmanuel2020@gmail.com";
+
+          form?.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const d = Object.fromEntries(new FormData(form));
+            const body = [
+              `Name: ${d.name}`,
+              `Email: ${d.email}`,
+              `Project type: ${d.type}`,
+              "",
+              d.message,
+            ].join("\n");
+            const subject = `Website enquiry from ${d.name}`;
+            note.textContent = "Your email app should open with the enquiry ready to send. Nothing has been sent by this website.";
+            location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+          });
+
+          // ---------- go ----------
+          // Kick off the hero entrance, then tell the page JS loaded fine.
+          requestAnimationFrame(() => {
+            $(".hero h1")?.classList.add("in");
+            root.dataset.ready = "1";
+          });
+          __PORTFOLIO_EOF__
+          echo "wrote src/main.js"
+
+      - name: Download the brand logos
+        run: |
+          mkdir -p "$(dirname "$RUNNER_TEMP/logos/fetch-logos.mjs")"
+          cat > "$RUNNER_TEMP/logos/fetch-logos.mjs" <<'__PORTFOLIO_EOF__'
+          // Collects authentic brand SVGs from Simple Icons and Devicon into public/assets/logos.
+          // Run from a folder that has simple-icons, si-old (older simple-icons) and devicon installed.
+          import fs from "node:fs";
+          import path from "node:path";
+          import { pathToFileURL } from "node:url";
+
+          const OUT = process.env.OUT;
+          const NM = path.join(process.cwd(), "node_modules");
+          const INK = "#100d16";
+          fs.mkdirSync(OUT, { recursive: true });
+
+          // id -> ordered list of places to look. "dev:" = Devicon (multi-colour originals), "si:" = Simple Icons (brand colour).
+          const MAP = {
+            chatgpt: ["si:chatgpt", "si:openai"],
+            claude: ["si:claude"],
+            gemini: ["si:googlegemini"],
+            codex: ["si:openaicodex", "si:codex"],
+            copilot: ["si:githubcopilot"],
+            v0: ["si:v0"],
+            bolt: ["si:bolt", "si:boltdotnew"],
+            replit: ["si:replit", "dev:replit"],
+            html5: ["dev:html5", "si:html5"],
+            css3: ["dev:css3", "si:css3", "si:css"],
+            javascript: ["dev:javascript", "si:javascript"],
+            react: ["dev:react", "si:react"],
+            figma: ["dev:figma", "si:figma"],
+            photoshop: ["dev:photoshop", "si:adobephotoshop"],
+            illustrator: ["dev:illustrator", "si:adobeillustrator"],
+            supabase: ["dev:supabase", "si:supabase"],
+            firebase: ["dev:firebase", "si:firebase"],
+            postgresql: ["dev:postgresql", "si:postgresql"],
+            mongodb: ["dev:mongodb", "si:mongodb"],
+            vercel: ["si:vercel", "dev:vercel"],
+            netlify: ["dev:netlify", "si:netlify"],
+            aws: ["si:amazonaws", "dev:amazonwebservices"],
+            cloudinary: ["si:cloudinary"],
+            unsplash: ["si:unsplash"],
+            pexels: ["si:pexels"],
+            midjourney: ["si:midjourney"],
+            resend: ["si:resend"],
+            gsc: ["si:googlesearchconsole"],
+            ga4: ["si:googleanalytics"],
+            wordpress: ["dev:wordpress", "si:wordpress"],
+            paystack: ["si:paystack"],
+            stripe: ["si:stripe"],
+          };
+
+          // load Simple Icons packages (newest first, then an older major for icons that were later removed)
+          const siPackages = [];
+          for (const pkg of ["simple-icons", "si-old"]) {
+            try {
+              const dir = path.join(NM, pkg);
+              const file = ["index.mjs", "index.js"].map((f) => path.join(dir, f)).find((f) => fs.existsSync(f));
+              const mod = await import(pathToFileURL(file).href);
+              const bySlug = new Map();
+              for (const v of Object.values(mod)) if (v && typeof v === "object" && v.slug && v.path && v.hex) bySlug.set(v.slug, v);
+              siPackages.push({ pkg, bySlug });
+              console.log(`loaded ${pkg}: ${bySlug.size} icons`);
+            } catch (e) {
+              console.log(`could not load ${pkg}: ${e.message}`);
+            }
+          }
+
+          const luminance = (hex) => {
+            const [r, g, b] = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+            return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+          };
+
+          function fromSimpleIcons(slug) {
+            for (const { pkg, bySlug } of siPackages) {
+              const icon = bySlug.get(slug);
+              if (!icon) continue;
+              const fill = luminance(icon.hex) > 0.82 ? INK : `#${icon.hex}`;
+              const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="48" height="48"><path fill="${fill}" d="${icon.path}"/></svg>\n`;
+              return { svg, from: `simple-icons (${pkg}) ${slug}` };
+            }
+            return null;
+          }
+
+          function fromDevicon(name) {
+            const dir = path.join(NM, "devicon", "icons", name);
+            for (const variant of ["original", "plain"]) {
+              const f = path.join(dir, `${name}-${variant}.svg`);
+              if (!fs.existsSync(f)) continue;
+              let svg = fs.readFileSync(f, "utf8").trim();
+              if (!/viewBox=/.test(svg)) continue;
+              svg = svg.replace(/<svg\b([^>]*)>/, (m, attrs) => {
+                attrs = attrs.replace(/\s(width|height)="[^"]*"/g, "");
+                return `<svg${attrs} width="48" height="48">`;
+              });
+              if (variant === "plain" && !/fill="#/.test(svg)) svg = svg.replace("<svg", `<svg fill="${INK}"`);
+              return { svg: svg + "\n", from: `devicon ${name}-${variant}` };
+            }
+            return null;
+          }
+
+          const report = [];
+          for (const [id, sources] of Object.entries(MAP)) {
+            let hit = null;
+            for (const s of sources) {
+              const [kind, key] = s.split(":");
+              hit = kind === "si" ? fromSimpleIcons(key) : fromDevicon(key);
+              if (hit) break;
+            }
+            const file = path.join(OUT, `${id}.svg`);
+            if (hit && /<path|<g|<circle|<rect|<polygon/.test(hit.svg)) {
+              fs.writeFileSync(file, hit.svg);
+              report.push({ id, ok: true, from: hit.from, bytes: Buffer.byteLength(hit.svg) });
+            } else {
+              if (fs.existsSync(file)) fs.rmSync(file); // never leave a stale or fake file behind
+              report.push({ id, ok: false, from: "not found: the page shows the tool's name instead" });
+            }
+          }
+
+          const lines = ["| Tool | Result | Source |", "|---|---|---|", ...report.map((r) => `| ${r.id} | ${r.ok ? "logo saved" : "MISSING"} | ${r.from} |`)];
+          const ok = report.filter((r) => r.ok).length;
+          const summary = `### Logos: ${ok} of ${report.length} found\n\n${lines.join("\n")}\n`;
+          console.log(summary);
+          if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary);
+          if (ok === 0) {
+            console.error("No logos could be found at all. Check the install step above.");
+            process.exit(1);
+          }
+          __PORTFOLIO_EOF__
+          echo "wrote $RUNNER_TEMP/logos/fetch-logos.mjs"
+          cd "$RUNNER_TEMP/logos"
+          npm init -y >/dev/null
+          for pkg in simple-icons@latest si-old@npm:simple-icons@11 devicon@latest; do
+            npm install --no-audit --no-fund "$pkg" || echo "::warning::could not install $pkg"
+          done
+          OUT="$GITHUB_WORKSPACE/public/assets/logos" node fetch-logos.mjs
+
+      - name: Install and build (must pass before anything is committed)
+        run: |
+          npm ci
+          npm run build
+
+      - name: Commit and push
+        env:
+          BRANCH: ${{ inputs.branch }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add index.html styles.css src/main.js public/assets/logos
+          if git diff --cached --quiet; then
+            echo "Nothing to commit: these changes are already in the repo."
+            exit 0
+          fi
+          git commit -m "Rewrite Services, Process, About and FAQ with new type and motion; menu fix; Tools section"
+          if [ "$BRANCH" = "main" ]; then
+            git push origin HEAD:main
+          else
+            git push --force origin "HEAD:refs/heads/$BRANCH"
+          fi
