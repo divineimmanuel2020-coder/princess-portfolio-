@@ -113,6 +113,64 @@ if ("IntersectionObserver" in window) {
   revealables.forEach((el) => el.classList.add("in"));
 }
 
+// ---------- scroll-fed effects: process timeline + about statement ----------
+const clamp01 = (n) => Math.min(1, Math.max(0, n));
+const stepsEl = $("#steps");
+const stepItems = stepsEl ? $$("li", stepsEl) : [];
+
+// split the about statement into words so they can light up one by one
+const statement = $("#statement");
+const words = [];
+if (statement) {
+  const wrap = (node) => {
+    [...node.childNodes].forEach((n) => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach((part) => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) return frag.append(part);
+          const w = document.createElement("span");
+          w.className = "w";
+          w.textContent = part;
+          words.push(w);
+          frag.append(w);
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1) wrap(n);
+    });
+  };
+  wrap(statement);
+}
+
+let litCount = -1;
+function updateFx() {
+  const vh = innerHeight;
+  if (stepsEl) {
+    const r = stepsEl.getBoundingClientRect();
+    stepsEl.style.setProperty("--prog", clamp01((vh * 0.62 - r.top) / r.height).toFixed(4));
+    stepItems.forEach((li) => li.classList.toggle("done", li.getBoundingClientRect().top < vh * 0.62));
+  }
+  if (words.length) {
+    const r = statement.getBoundingClientRect();
+    const p = clamp01((vh * 0.88 - r.top) / (r.height + vh * 0.4));
+    const count = Math.round(p * words.length * 1.08);
+    if (count !== litCount) {
+      litCount = count;
+      words.forEach((w, i) => w.classList.toggle("lit", i < count));
+    }
+  }
+}
+window.addEventListener("resize", updateFx);
+
+// service rows light up as they pass the middle of the screen on touch devices (hover does it on desktop)
+if (!window.matchMedia("(hover: hover)").matches && "IntersectionObserver" in window) {
+  const lit = new IntersectionObserver(
+    (entries) => entries.forEach((en) => en.target.classList.toggle("lit", en.isIntersecting)),
+    { rootMargin: "-40% 0px -40% 0px" }
+  );
+  $$(".svc").forEach((el) => lit.observe(el));
+}
+
 // ---------- header state, progress bar ----------
 const bar = $(".bar");
 const progress = $(".progress");
@@ -122,6 +180,7 @@ function onScroll() {
   const max = root.scrollHeight - innerHeight;
   progress.style.setProperty("--p", max > 0 ? (scrollY / max).toFixed(4) : 0);
   bar.classList.toggle("scrolled", scrollY > 24);
+  updateFx();
   ticking = false;
 }
 window.addEventListener(
